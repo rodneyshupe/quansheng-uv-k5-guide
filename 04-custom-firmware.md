@@ -1,0 +1,139 @@
+# 04 · Custom Firmware
+
+The UV-K5's stock firmware was reverse-engineered and released as open source. Since then, the community has built firmwares that add a **spectrum analyzer**, **better AM reception**, **SSB demodulation**, **wider frequency coverage**, a **dBm S-meter** and much more.
+
+Flashing is **reversible**: the bootloader is in a protected area, so you can almost always flash another firmware (or stock) back on.
+
+---
+
+## Firmware family tree (simplified)
+
+```
+Quansheng stock firmware
+   └─ DualTachyon: open-source re-implementation (the foundation)
+        └─ OneOfEleven (1o11): large feature mod
+        └─ fagci: spectrum analyzer and receiver-focused builds
+        └─ Egzumer: merged 1o11 + fagci + fixes ("uv-k5-firmware-custom")
+              └─ F4HWN (Armel): Egzumer fork, actively developed, the usual pick today
+        └─ IJV, losehu and others: alternative feature sets (losehu supports the Si4732 HF mod)
+```
+
+## Which one should I pick?
+
+| Firmware | Best for | Notes |
+|----------|----------|-------|
+| **F4HWN** (armel/uv-k5-firmware-custom) | **Most people. Start here.** | Actively maintained. Several editions (e.g. *Bandscope*, *Broadcast*, *Basic*, *RescueOps*) because everything won't fit in 64 KB. Its own CHIRP driver. |
+| **Egzumer** (egzumer/uv-k5-firmware-custom) | Stable classic | The project F4HWN grew from. Less active now, but very well documented. |
+| **fagci** builds (e.g. *s0v4*, *r3b0rn*) | **Receive-only explorers** | Spectrum and scanning focused. Some builds **disable TX completely**. |
+| **losehu** | **Si4732 HF mod** owners | Needs the **EEPROM upgrade**. Interface partly Chinese-first; check the docs. |
+| **IJV** | Feature-hungry tinkerers | Big feature set; some builds need an EEPROM upgrade. |
+| **Stock** | Going back | Keep a copy of the stock `.bin` for your hardware version. |
+
+### Features that matter for your goals
+
+| Goal | Feature to look for |
+|------|---------------------|
+| Airband | **AM fix** (much better AM AGC, less distortion on strong signals), 8.33 kHz step |
+| Marine | Easy scan lists, dual watch on Ch16 |
+| Shortwave | Extended low range (down to ~18 MHz or lower), **USB/LSB** demod. Results are limited without the Si4732 mod. |
+| Ham | dBm S-meter, DTMF, roger beep, tone scan, better repeater handling |
+| Exploring | **Spectrum analyzer / bandscope** (usually **F + 5**) |
+
+---
+
+## Step 0: identify your hardware
+
+**Do not skip this.** Newer production runs (e.g. some **UV-K5 V3**, **UV-K1** family) use a **different MCU** and need firmware built for them. Flashing a DP32G030 build onto one won't work.
+
+How to tell:
+1. Look at the **box/label/model sticker** and where and when it was bought.
+2. Put the radio in bootloader mode (below) and connect a web flasher. It reports the **bootloader version** (e.g. `2.00.06` on classic UV-K5s). Compare that with the firmware README.
+3. Check the firmware project's README and issue tracker for your exact model name.
+
+---
+
+## Step 1: back up calibration
+
+The last 512 bytes of the EEPROM (**0x1E00–0x1FFF**) hold **factory calibration** (RSSI, TX power, squelch thresholds, battery). It's unique to your radio.
+
+Back it up with **at least one** of these, ideally two:
+
+- **Web tool:** the Egzumer/F4HWN web "uvtools" pages have **calibration/EEPROM dump** functions (Chrome/Edge).
+- **CHIRP:** download from the radio and save the image ([03](03-programming-chirp.md)).
+- **k5prog** (command line, by SQ5BPF): reads/writes the EEPROM over the serial cable.
+
+Save the backup in **this repo** (e.g. `backups/calibration-YYYYMMDD.bin`) **and** somewhere else (cloud/USB).
+
+> If calibration is ever lost, a generic calibration from another radio "works" but won't be accurate for yours.
+
+---
+
+## Step 2: get the firmware file
+
+- Download the **`.bin`** (packed/encrypted format for the official bootloader) from the project's **GitHub Releases** page.
+- Pick the edition that matches your needs and **your hardware**.
+- Ignore random `.bin` files from forums or video descriptions. Get them from the project's releases.
+
+---
+
+## Step 3: enter bootloader (flash) mode
+
+1. **Turn the radio off.**
+2. **Hold PTT**, then turn the radio **on** with the volume knob.
+3. The **screen stays blank** and the **flashlight LED turns on** (it may flash). This is bootloader mode.
+4. Release PTT.
+5. Plug in the programming cable firmly.
+
+---
+
+## Step 4: flash
+
+### Option A: web flasher (easiest; works on macOS)
+
+1. Open the flasher linked from the firmware's README (e.g. Egzumer's **uvtools** at `egzumer.github.io/uvtools`, or F4HWN's own tool) in **Chrome or Edge**. Safari and Firefox don't support Web Serial.
+2. Choose **Flash firmware**, select the `.bin`, click **Flash**, and pick the serial port (`cu.usbserial…` / `cu.wchusbserial…`).
+3. Wait for 100%. The radio restarts with the new firmware.
+
+### Option B: command line
+
+- **k5prog** (SQ5BPF) and Python tools such as **k5tool** / **uvk5-flasher** can flash from a terminal. Handy for scripting or when Web Serial gives you trouble.
+
+### Option C: Quansheng's official Windows updater
+
+- Works for stock and most packed custom builds. Windows only.
+
+---
+
+## Step 5: after flashing
+
+1. **Factory reset settings** if the firmware README says so (often needed when changing between firmware families).
+2. **Re-download in CHIRP with the matching driver** before uploading channels.
+3. Check that calibration is intact: S-meter readings and TX power should look sane. Restore from your backup if not.
+4. **Show channel names.** Set **ChDisp** (channel display mode) to **NAME + FREQ** so memories show names like `CH16` or `YHC TWR` with the frequency underneath. Set it on the radio (**MENU → ChDisp**) or in CHIRP under **Settings → Channel Display Mode (ChDisp)**, then upload. The options are FREQ, CH NUM, NAME and NAME + FREQ. Names only appear in memory mode, not VFO mode.
+5. Read the firmware's **key map**. Custom firmwares rebind keys (e.g. **F + 5** = spectrum, long-press keys for mode changes).
+
+---
+
+## Using the spectrum analyzer (most custom firmwares)
+
+- Usually **F + 5** from VFO mode.
+- **▲/▼** move the centre frequency. Number keys change **span**, **step** and **trigger level** (the exact keys depend on the firmware; check its README).
+- **PTT** (or a selected key) jumps to the peak signal so you can listen.
+- Great for finding active airband or marine frequencies fast.
+
+---
+
+## TX unlock: read this
+
+Most custom firmwares let you **transmit outside 2 m / 70 cm**. Two problems:
+
+1. **Legal:** you need a licence that covers *that frequency, service and equipment type*. A ham licence doesn't cover marine, air, GMRS, business or public-safety bands, and neither does any other ham-radio permission.
+2. **Technical:** the UV-K5's low-pass filtering is designed for its main bands. Transmitting elsewhere can produce **strong harmonics/spurs** that interfere with other services.
+
+**Keep TX locked to your ham bands.** Most firmwares have a setting for this (e.g. "F Lock" region options).
+
+---
+
+## Going back to stock
+
+Flash the stock `.bin` for your hardware version the same way (bootloader mode → flasher). Keep a copy of it in this repo's `firmware/` folder.
