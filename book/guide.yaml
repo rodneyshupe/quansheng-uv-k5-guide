@@ -1,0 +1,13 @@
+title: "Quansheng UV-K5: Getting Started Guide"
+subtitle: "Using, programming, flashing and modifying the UV-K5 for airband, marine, shortwave and ham radio"
+lang: en-CA
+toc-title: Contents
+margin:
+  x: 0.75in
+  y: 0.75in
+header-includes: |
+  ```{=typst}
+  #show link: set text(fill: rgb("#1a5fb4"))
+  #show table.cell: set par(justify: false)
+  #show heading.where(level: 1): it => { pagebreak(weak: true); it }
+  ```

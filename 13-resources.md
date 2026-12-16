@@ -65,8 +65,28 @@
 ## Notes for this repo
 Suggested folders to add as you go:
 ```
-backups/      # calibration + EEPROM dumps (keep private if repo is public!)
+backups/      # calibration + EEPROM dumps (only useful for your own radio)
 firmware/     # stock .bin + firmware you've used, with versions
 chirp/        # .img and .csv channel files
 mods/         # photos and notes of hardware mods
 ```
+
+### Building the PDF and EPUB
+
+The `Makefile` turns these Markdown pages into the full guide and the Vancouver reference sheet, as PDF and EPUB, in `dist/`. It needs [pandoc](https://pandoc.org) 3.x and [Typst](https://typst.app):
+
+```
+brew install pandoc typst   # macOS
+make                        # build everything into dist/
+make clean                  # remove build/ and dist/
+```
+
+`scripts/prepare.py` rewrites links between chapters so they work inside one PDF or EPUB. Links to repo files such as the CSV point to GitHub instead. `scripts/check_links.py` fails the build if an internal link has no target.
+
+On GitHub, the **Build PDF and EPUB** action runs on every push and keeps the files as a workflow artifact. To publish a release with the four files attached, push a version tag:
+
+```
+git tag v1.0
+git push origin v1.0
+```
+

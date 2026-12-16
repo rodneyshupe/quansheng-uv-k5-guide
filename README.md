@@ -9,6 +9,13 @@ A personal field guide to the Quansheng UV-K5 handheld: how to use it, how to fl
 
 > ⚠️ **Status:** The UV-K5 firmware scene changes fast. Version numbers, links and feature lists here were accurate as of late 2026. Before you flash anything, check the project pages linked in [Resources](13-resources.md).
 
+## Download
+
+Each [release](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases) includes PDF and EPUB versions built from these pages:
+
+- **Full guide:** [PDF](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases/latest/download/quansheng-uv-k5-guide.pdf) · [EPUB](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases/latest/download/quansheng-uv-k5-guide.epub)
+- **Vancouver channel reference sheet:** [PDF](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases/latest/download/vancouver-channel-reference.pdf) · [EPUB](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases/latest/download/vancouver-channel-reference.epub)
+
 ## Contents
 
 | # | Guide | What's in it |

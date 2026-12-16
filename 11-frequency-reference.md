@@ -16,7 +16,7 @@
 | 22 | Marine Ch 22A | 157.100 | FM-W | USCG liaison (Canada: CCG) |
 | 6 | Marine Ch 6 | 156.300 | FM-W | Safety |
 | 68 / 69 / 71 / 72 / 78 | Marine Ch 68/69/71/72/78A | 156.425 / 156.475 / 156.575 / 156.625 / 156.925 | FM-W | Recreational |
-| 91 / 92 / 93 / 94 / — / — / — | **Weather WX1–7** | 162.550 / .400 / .475 / .425 / .450 / .500 / .525 | FM | NOAA / Environment Canada |
+| 91 / 92 / 93 / 94 / — / — / — | **Weather WX1–7** | 162.550 / 162.400 / 162.475 / 162.425 / 162.450 / 162.500 / 162.525 | FM | NOAA / Environment Canada |
 | 112 | **2 m simplex calling** | 146.520 | FM | Ham, licence required to TX |
 | 113 | **70 cm simplex calling** | 446.000 | FM | Ham, licence required to TX |
 | 114 | 2 m APRS (NA) | 144.390 | FM | Data bursts |
@@ -78,7 +78,7 @@ Simplex: 146.520 (2 m call), 446.000 (70 cm call). On RepeaterBook, VE7RHS 70 cm
 
 Channel uses come from the CPS Pacific Mainland District [*Canadian West Coast Suggested VHF/FM Marine Channels*][cps-vhf] (Feb 2012). Where that list and the current [RAMN 2026][ramn-p2] disagree, RAMN wins. **Freq** is what you hear (the coast-station side for duplex channels).
 
-**Best channels to scan from downtown**
+#### Best channels to scan from downtown
 
 | Mem | Ch | Freq | Use |
 |-----|----|------|-----|
@@ -99,7 +99,7 @@ Channel uses come from the CPS Pacific Mainland District [*Canadian West Coast S
 | 93 | WX3 | 162.475 | CMB from Bowen Island |
 | 21 | 21B | 161.650 | CMB from Mount Parke |
 
-**The rest of the West Coast list**
+#### The rest of the West Coast list
 
 | Mem | Ch | Freq | Use |
 |-----|----|------|-----|

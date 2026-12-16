@@ -1,0 +1,11 @@
+title: "Vancouver, BC Channel Reference"
+subtitle: "Quansheng UV-K5 local frequencies and CHIRP memory map"
+lang: en-CA
+margin:
+  x: 0.5in
+  y: 0.5in
+header-includes: |
+  ```{=typst}
+  #show link: set text(fill: rgb("#1a5fb4"))
+  #show table.cell: set par(justify: false)
+  ```
