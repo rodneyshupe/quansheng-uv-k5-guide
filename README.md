@@ -15,6 +15,7 @@ Each [release](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases) in
 
 - **Full guide:** [PDF](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases/latest/download/quansheng-uv-k5-guide.pdf) · [EPUB](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases/latest/download/quansheng-uv-k5-guide.epub)
 - **Vancouver channel reference sheet:** [PDF](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases/latest/download/vancouver-channel-reference.pdf) · [EPUB](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases/latest/download/vancouver-channel-reference.epub)
+- **Older versions and release notes:** [all releases](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases)
 
 ## Contents
 
