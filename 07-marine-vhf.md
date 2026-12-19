@@ -53,6 +53,10 @@ In the US, **NOAA Weather Radio** broadcasts on these. In Canada, **Weatheradio 
 `16 → 9 → 13 → 22A → 68 → 69 → 71 → 72 → WX(local)`
 Or: **Dual watch** with **Ch 16** on A and a working channel on B.
 
+**Shortcut:** CHIRP ships a ready-made list. **File → Open Stock Config → US Marine VHF Channels**, then copy the channels you want into your radio's tab. It's a US list: in Canada, check channel uses against the [Vancouver section](11-frequency-reference.md#marine-burrard-inlet--english-bay--vancouver-harbour) or the Coast Guard's RAMN.
+
+**Ship tracking:** voice is only half of it. Ships also broadcast their position on AIS (161.975 / 162.025 MHz). The UV-K5 hears that as noise, but on a V3 with F4HWN Fusion the **AIS RX** app decodes it ([04](04-custom-firmware.md#add-on-apps-v3--uv-k1-f4hwn-fusion)).
+
 ## Antenna & range
 - Marine VHF is **line of sight**. From shore you'll typically hear ships 10–30 km out and coast-guard stations much further.
 - A dual-band 2 m antenna works well (156 MHz is close to 2 m).

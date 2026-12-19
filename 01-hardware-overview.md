@@ -27,6 +27,8 @@ Several radios share the same platform and generally take the same firmware:
 - **UV-5R Plus** (Quansheng-made, not Baofeng): same platform.
 
 > ⚠️ **Newer hardware revisions** (sold in 2025 and later, including some boxes labelled **UV-K5 V3** and the **UV-K1** family) use a **different microcontroller** (PY32F071-class with more flash). Firmware built for the DP32G030 **will not work on them**, and the community has separate builds for them. **Find out which hardware you have before flashing.** See [04 · Custom Firmware](04-custom-firmware.md#step-0-identify-your-hardware).
+>
+> The label doesn't always say "V3". One UV-K5 V3 made in late 2026 has a battery-bay sticker reading **UV-K6 / UV-K58**, with a small **v3** stamp next to **FCC ID XBPUV-K5**.
 
 ## Frequency coverage (approximate)
 

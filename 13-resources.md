@@ -6,6 +6,8 @@
 | Project | Link |
 |---------|------|
 | F4HWN (Armel) | <https://github.com/armel/uv-k5-firmware-custom> |
+| F4HWN for UV-K5 V3 / UV-K1 | <https://github.com/armel/uv-k1-k5v3-firmware-custom> (see its [wiki](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki)) |
+| UV Studio (V3 backups, Multiboot, apps) | <https://armel.github.io/uvstudio/> |
 | Egzumer | <https://github.com/egzumer/uv-k5-firmware-custom> |
 | Egzumer web tools (flasher, EEPROM tools) | <https://egzumer.github.io/uvtools/> |
 | DualTachyon (open-source base) | <https://github.com/DualTachyon/uv-k5-firmware> |
@@ -20,6 +22,8 @@
 |------|------|
 | CHIRP | <https://chirpmyradio.com> |
 | RepeaterBook | <https://www.repeaterbook.com> |
+| RadioReference (scanner frequency database) | <https://www.radioreference.com> |
+| ISED Spectrum Management System (Canadian radio licences) | <https://sms-sgs.ic.gc.ca> |
 
 ## Airband
 | Resource | Link |

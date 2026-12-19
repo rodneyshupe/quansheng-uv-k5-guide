@@ -45,6 +45,8 @@ The UV-K5 receives **civil VHF airband (AM)** on the **stock** firmware. Custom 
 ### Use the spectrum analyzer
 With custom firmware, open the spectrum view (usually **F + 5**) over 118–137 MHz near an airport. The busy frequencies show up as spikes when aircraft transmit.
 
+On a V3 with F4HWN Fusion, the experimental **ACARS RX** app can decode the short data messages aircraft send ([04](04-custom-firmware.md#add-on-apps-v3--uv-k1-f4hwn-fusion)).
+
 ## Tips for better reception
 
 - **Antenna length:** a ¼-wave for ~127 MHz is **~56 cm**. A telescopic whip pulled out to about that length beats the stock antenna for airband.

@@ -49,7 +49,7 @@ The stock CHIRP UV-K5 driver expects stock-like memory layouts. Custom firmwares
 |----------|--------------|
 | Stock | Built-in **Quansheng UV-K5** |
 | Egzumer | Built-in **UV-K5 (egzumer)** in recent CHIRP builds, or load the `.py` module from the project's repo |
-| F4HWN | Load the F4HWN driver module from the F4HWN repo (`File → Load Module`) |
+| F4HWN | Load the F4HWN driver module from the F4HWN repo (`File → Load Module`). For V3 / UV-K1 radios, get the matching `f4hwn.chirp.vX.Y.Z.py` from [UV Studio](https://armel.github.io/uvstudio/) or the [V3 releases page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases). In CHIRP choose **UV-K1 & UV-K5 V3 (F4HWN)** |
 | Others | Check the firmware's README |
 
 > **Always re-download from the radio after flashing new firmware** before you upload anything. Don't upload an image made with a different driver.

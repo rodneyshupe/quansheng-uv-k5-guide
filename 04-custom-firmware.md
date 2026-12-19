@@ -23,6 +23,7 @@ Quansheng stock firmware
 | Firmware | Best for | Notes |
 |----------|----------|-------|
 | **F4HWN** (armel/uv-k5-firmware-custom) | **Most people. Start here.** | Actively maintained. Several editions (e.g. *Bandscope*, *Broadcast*, *Basic*, *RescueOps*) because everything won't fit in 64 KB. Its own CHIRP driver. |
+| **F4HWN for V3 / UV-K1** (armel/uv-k1-k5v3-firmware-custom) | **UV-K5 V3 and UV-K1 owners** | The F4HWN port for the newer PY32F071 radios. v7 has two editions: **Fusion** (everyday) and **Service**. The extra flash adds Multiboot (several firmwares), [Multiconfig](14-multi-profile.md) (five setups), and add-on apps. Managed with **UV Studio**. |
 | **Egzumer** (egzumer/uv-k5-firmware-custom) | Stable classic | The project F4HWN grew from. Less active now, but very well documented. |
 | **fagci** builds (e.g. *s0v4*, *r3b0rn*) | **Receive-only explorers** | Spectrum and scanning focused. Some builds **disable TX completely**. |
 | **losehu** | **Si4732 HF mod** owners | Needs the **EEPROM upgrade**. Interface partly Chinese-first; check the docs. |
@@ -49,6 +50,9 @@ How to tell:
 1. Look at the **box/label/model sticker** and where and when it was bought.
 2. Put the radio in bootloader mode (below) and connect a web flasher. It reports the **bootloader version** (e.g. `2.00.06` on classic UV-K5s). Compare that with the firmware README.
 3. Check the firmware project's README and issue tracker for your exact model name.
+4. Already running F4HWN? **MENU → SysInf** names the firmware. On a V3 it reads something like `F4HWN v7.0.0 SLOT M CFG M Fusion`.
+
+The model sticker isn't reliable: see the example in [01](01-hardware-overview.md#model-variants-check-yours-before-flashing).
 
 ---
 
@@ -61,6 +65,7 @@ Back it up with **at least one** of these, ideally two:
 - **Web tool:** the Egzumer/F4HWN web "uvtools" pages have **calibration/EEPROM dump** functions (Chrome/Edge).
 - **CHIRP:** download from the radio and save the image ([03](03-programming-chirp.md)).
 - **k5prog** (command line, by SQ5BPF): reads/writes the EEPROM over the serial cable.
+- **UV-K5 V3 / UV-K1:** use **[UV Studio](https://armel.github.io/uvstudio/)** (Chrome/Edge). It saves a `calibration.dat` file, and can also make a **full external flash backup** that includes every Multiconfig bank and Multiboot slot.
 
 Save the backup in **this repo** (e.g. `backups/calibration-YYYYMMDD.bin`) **and** somewhere else (cloud/USB).
 
@@ -122,6 +127,15 @@ Save the backup in **this repo** (e.g. `backups/calibration-YYYYMMDD.bin`) **and
 - Great for finding active airband or marine frequencies fast.
 
 ---
+
+## Add-on apps (V3 / UV-K1, F4HWN Fusion)
+
+On V3 hardware, F4HWN Fusion can run small **overlay apps** from the radio's extra flash. Install them from the **Apps** view in [UV Studio](https://armel.github.io/uvstudio/), then start one with **F + 7**. Two are useful for listening:
+
+- **AIS RX** decodes ship-tracking data on marine Ch 87B/88B (161.975 / 162.025 MHz), the same data MarineTraffic shows. See [07](07-marine-vhf.md).
+- **ACARS RX** decodes short text messages that aircraft send on airband. The developer calls it bench-tested but not yet confirmed on live aircraft.
+
+Apps are experimental. Use the `.app` files from the same release as your firmware.
 
 ## TX unlock: read this
 
