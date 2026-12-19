@@ -47,7 +47,7 @@ Some channels are **duplex**: the **ship** transmits on 156.xxx and the **shore 
 | WX6 | 162.500 |
 | WX7 | 162.525 |
 
-NOAA Weather Radio (US) and Environment Canada Weatheradio use these. On stock US firmware, **F + 5** scans them.
+In the US, **NOAA Weather Radio** broadcasts on these. In Canada, **Weatheradio Canada no longer broadcasts**: Environment and Climate Change Canada shut it down in March 2026 ([notice](https://www.canada.ca/en/environment-climate-change/services/weatheradio.html)). Some WX channels are still used on the coast by the **Coast Guard's Continuous Marine Broadcast** (marine forecasts and warnings), along with Ch 21B and 83B. Near the border you can also pick up NOAA stations from the US. On stock US firmware, **F + 5** scans the WX channels.
 
 ## Suggested scan list
 `16 → 9 → 13 → 22A → 68 → 69 → 71 → 72 → WX(local)`

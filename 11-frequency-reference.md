@@ -16,7 +16,7 @@
 | 22 | Marine Ch 22A | 157.100 | FM-W | USCG liaison (Canada: CCG) |
 | 6 | Marine Ch 6 | 156.300 | FM-W | Safety |
 | 68 / 69 / 71 / 72 / 78 | Marine Ch 68/69/71/72/78A | 156.425 / 156.475 / 156.575 / 156.625 / 156.925 | FM-W | Recreational |
-| 91 / 92 / 93 / 94 / — / — / — | **Weather WX1–7** | 162.550 / 162.400 / 162.475 / 162.425 / 162.450 / 162.500 / 162.525 | FM | NOAA / Environment Canada |
+| 91 / 92 / 93 / 94 / — / — / — | **Weather WX1–7** | 162.550 / 162.400 / 162.475 / 162.425 / 162.450 / 162.500 / 162.525 | FM | NOAA (US); in Canada, Coast Guard marine broadcast (Weatheradio Canada shut down 2026) |
 | 112 | **2 m simplex calling** | 146.520 | FM | Ham, licence required to TX |
 | 113 | **70 cm simplex calling** | 446.000 | FM | Ham, licence required to TX |
 | 114 | 2 m APRS (NA) | 144.390 | FM | Data bursts |

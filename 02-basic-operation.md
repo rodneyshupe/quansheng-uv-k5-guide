@@ -92,7 +92,7 @@ Settings you'll use first:
 
 ## First things to try
 
-1. **NOAA weather** (US/Canada): F + 5, or tune 162.400–162.550 MHz FM.
+1. **Weather radio** (US NOAA; in Canada, Coast Guard marine weather on the coast): F + 5, or tune 162.400–162.550 MHz FM. Weatheradio Canada shut down in March 2026.
 2. **FM broadcast**: F + 0.
 3. **Airband**: tune your local ATIS or tower frequency in **AM** ([06](06-airband.md)).
 4. **2 m ham calling frequency**: 146.520 MHz FM (US). Listen only until you're licensed.
