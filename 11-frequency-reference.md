@@ -45,6 +45,8 @@
 | 142 / 143 / 144 / 145 | Center (overhead) | 133.700 / 134.400 / 134.800 / 125.950 | Vancouver Centre S / N / W / E |
 | 146 | Pacific Radio FIC | 123.150 | Flight information |
 
+Also listed by [RadioReference][rr-yvr], and in the YVR profile of [Vancouver Monitoring & Scanning](vancouver-monitoring.md) but not in the full CSV: Tower outer 124.025, Tower backup 120.150, and ILS monitors 120.500 / 120.800 / 128.175.
+
 ### Airport: CYHC Vancouver Harbour float-plane base (Coal Harbour, ~2 km N)
 Probably the busiest traffic you'll hear downtown: Harbour Air and Seair floatplanes, plus Helijet.
 
@@ -131,6 +133,8 @@ Note: police, fire and ambulance in Metro Vancouver (E-Comm) are encrypted digit
 
 ### CHIRP channel file
 
+For smaller per-outing channel sets (False Creek, harbour, BC Ferries, YVR) loaded into separate F4HWN configuration banks, see [Vancouver Monitoring & Scanning](vancouver-monitoring.md).
+
 **Full list:** [chirp/vancouver-bc.csv](chirp/vancouver-bc.csv) has 99 channels:
 
 | Memories | Contents |
@@ -179,7 +183,7 @@ Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPola
 
 - Marine: [CPS Pacific Mainland District, *Canadian West Coast Suggested VHF/FM Marine Channels* (2012)][cps-vhf]; [CCG *Radio Aids to Marine Navigation 2026*, Part 2: facilities][ramn-p2]; [RAMN 2026: vessel traffic services][ramn-vts]; [Transport Canada SSB 16/2025: VHF channels and the VDES transition][tc-vdes]
 - Weather: [Weatheradio Canada (out of service)][weatheradio]; [Weatheradio BC network][weatheradio-bc]
-- Aviation: [SkyVector CYHC][sv-cyhc]; [SkyVector CYVR][sv-cyvr]; [AirNav CYVR][airnav-cyvr]; [canairradio.ca BC frequencies][canair] (last updated 2019)
+- Aviation: [SkyVector CYHC][sv-cyhc]; [SkyVector CYVR][sv-cyvr]; [AirNav CYVR][airnav-cyvr]; [canairradio.ca BC frequencies][canair] (last updated 2019); [RadioReference CYVR][rr-yvr] (updated August 2026)
 - Repeaters: [RepeaterBook BC 2 m][rb-2m]; [RepeaterBook BC 70 cm][rb-70]; [RepeaterBook VE7RPT][rb-rpt]; [YARA Vancouver repeater list (archive)][yara]
 
 [cps-vhf]: https://vpsboat.org/vhf_channels.pdf
@@ -196,3 +200,4 @@ Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPola
 [rb-70]: https://www.repeaterbook.com/repeaters/Display_SS.php?band=16&state_id=CA02
 [rb-rpt]: https://www.repeaterbook.com/repeaters/details.php?ID=223&state_id=CA02
 [yara]: https://www.yara.ca/archives/BC%20Repeaters/vancouver.pdf
+[rr-yvr]: https://www.radioreference.com/db/aid/2548

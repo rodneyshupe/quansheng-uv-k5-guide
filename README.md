@@ -34,6 +34,9 @@ Each [release](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases) in
 | 11 | [Frequency Quick Reference](11-frequency-reference.md) | Cheat sheet |
 | 12 | [Troubleshooting](12-troubleshooting.md) | Bricked radio, cable issues, bad reception |
 | 13 | [Resources](13-resources.md) | Links, communities, videos |
+| 14 | [Multi-Profile Setup](14-multi-profile.md) | F4HWN v7 configuration banks and scan lists |
+
+**Separate local guide:** [Vancouver Monitoring & Scanning](vancouver-monitoring.md): five ready-made profiles for False Creek, the harbour, BC Ferries and YVR.
 
 ## Suggested path
 
