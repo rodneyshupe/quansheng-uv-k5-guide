@@ -15,6 +15,8 @@ build directory and rewrites them:
 Usage:
     prepare.py book  <out_dir>   # README + all chapters, for the full guide
     prepare.py sheet <out_file>  # only the "Local: Vancouver" section of ch 11
+    prepare.py doc <source.md> <out_file>  # a standalone document, e.g.
+                                           # vancouver-monitoring.md
 """
 import pathlib
 import re
@@ -50,8 +52,10 @@ def rewrite_link(target, current, mode):
     path, _, anchor = target.partition("#")
     if not path:  # same-file anchor
         path = current
+    if mode == "doc" and path == current:
+        return "#" + chapter_key(path) + ("--" + anchor if anchor else "")
     if path == "README.md" or path in CHAPTERS:
-        if mode == "sheet" and path != SHEET_SOURCE:
+        if mode == "doc" or (mode == "sheet" and path != SHEET_SOURCE):
             return REPO_URL + path + ("#" + anchor if anchor else "")
         key = chapter_key(path)
         return "#" + key + ("--" + anchor if anchor else "")
@@ -126,7 +130,23 @@ def build_sheet(out_file):
     pathlib.Path(out_file).write_text(text + "\n")
 
 
+def build_doc(source, out_file):
+    """A standalone document: its H1 is replaced by the title in the
+    metadata file, and links to chapters point to GitHub."""
+    name = pathlib.Path(source).name
+    lines = (ROOT / name).read_text().split("\n")
+    h1 = next(i for i, l in enumerate(lines) if l.startswith("# "))
+    lines[h1] = ""
+    text = process("\n".join(lines), name, "doc")
+    pathlib.Path(out_file).parent.mkdir(parents=True, exist_ok=True)
+    pathlib.Path(out_file).write_text(text + "\n")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] not in ("book", "sheet"):
+    args = sys.argv[1:]
+    if args[:1] == ["doc"] and len(args) == 3:
+        build_doc(args[1], args[2])
+    elif len(args) == 2 and args[0] in ("book", "sheet"):
+        (build_book if args[0] == "book" else build_sheet)(args[1])
+    else:
         sys.exit(__doc__)
-    (build_book if sys.argv[1] == "book" else build_sheet)(sys.argv[2])

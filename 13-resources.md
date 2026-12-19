@@ -77,7 +77,7 @@ mods/         # photos and notes of hardware mods
 
 ### Building the PDF and EPUB
 
-The `Makefile` turns these Markdown pages into the full guide and the Vancouver reference sheet, as PDF and EPUB, in `dist/`. It needs [pandoc](https://pandoc.org) 3.x and [Typst](https://typst.app):
+The `Makefile` turns these Markdown pages into the full guide, the Vancouver reference sheet and the Vancouver monitoring guide, as PDF and EPUB, in `dist/`. It needs [pandoc](https://pandoc.org) 3.x and [Typst](https://typst.app):
 
 ```
 brew install pandoc typst   # macOS
