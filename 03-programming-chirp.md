@@ -32,6 +32,19 @@ Many UV-K5 bundles include a cable. Quansheng-branded cables are usually CH340.
 - macOS: the `.app` build works. If Gatekeeper blocks it, right-click → **Open**.
 - Update often. UV-K5 support is under active development.
 
+### NewChirp (alternative app)
+
+[NewChirp](https://newchirp.net/) ([source](https://github.com/ricktek954/newchirp)) is a separate desktop app for macOS, Windows and Linux, written by an independent developer. It isn't part of the CHIRP project, but it uses CHIRP's radio drivers and reads and writes CHIRP CSV files.
+
+For a UV-K5 V3 or UV-K1 on F4HWN v7, **this guide uses CHIRP-next**. As of December 2026, NewChirp's support for these radios differs in these ways ([driver status](https://github.com/ricktek954/newchirp/blob/main/docs/DRIVER_STATUS.md)):
+
+- **Experimental and untested on real radios.** Its "UV-K1 / UV-K5 V3 (F4HWN)" profile accepts F4HWN v6.3 and v7.0, but the project lists no hardware validation yet.
+- **Channels only.** It handles frequencies, tones, modes, TX Lock and per-channel scan-list assignment. Radio-wide settings are hidden, so set ChDisp, ScnRev, scan-list names, priority channels and F Lock on the radio or in CHIRP-next.
+- **Multiconfig banks aren't mentioned.** Treat it like CHIRP: back up all banks with UV Studio first ([14](14-multi-profile.md)).
+- **Menu paths differ.** The `File → Load Module` and `View → Show Extra Fields` steps in this guide are CHIRP-next's.
+
+If you try it, download from the radio and save that image before uploading anything. The CSV files in `chirp/` work the same way, and scan-list assignments still have to be set after import.
+
 ## 3. First download = your backup
 
 1. Turn the radio **on** normally (not in flash mode), with the volume up a bit.
