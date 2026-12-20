@@ -54,3 +54,7 @@ Each [release](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases) in
 - **Receiving is (almost always) fine. Transmitting needs authorization.** You may transmit only on bands you're licensed for, with equipment allowed for that service. The UV-K5 is **not** legal for transmitting on marine, aviation, GMRS/FRS or business bands in the US/Canada.
 - **Back up the calibration data before flashing.** Every radio is factory-calibrated. Lose that data and your S-meter, power output and sensitivity will be wrong.
 - **"TX unlock" in custom firmware is not permission.** It lets the radio transmit on more frequencies. That doesn't make it legal, and the radio's filtering isn't designed for those bands.
+
+## License
+
+The guide, channel lists and build scripts are public domain ([CC0 1.0](LICENSE)). The F4HWN CHIRP driver in `Radios/` keeps its own GPL licence.
