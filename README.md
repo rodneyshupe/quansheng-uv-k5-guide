@@ -57,4 +57,4 @@ Each [release](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases) in
 
 ## License
 
-The guide, channel lists and build scripts are public domain ([CC0 1.0](LICENSE)). The F4HWN CHIRP driver in `Radios/` keeps its own GPL licence.
+The guide, channel lists and build scripts are public domain ([CC0 1.0](LICENSE)). The F4HWN CHIRP drivers in `chirp/` keep their own GPL licence.

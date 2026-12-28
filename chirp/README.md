@@ -16,6 +16,8 @@ These are channel lists for the Quansheng UV-K5 and UV-K1, ready to load into [C
 
 The `profiles/` files are meant to go in separate F4HWN configuration banks, one file per bank. See [14 · Multi-Profile Setup](../14-multi-profile.md).
 
+The two `f4hwn.chirp.k1-k5v3.*.py` files are the F4HWN CHIRP drivers for V3 / UV-K1 radios, v7.0.0 and v8.0.0 (load one with `File → Load Module`). Use the one that matches the firmware on your radio. They keep their own GPL licence.
+
 The two `.img` files in this folder are CHIRP images of a complete radio, settings included, not channel lists. Only upload an image to the radio it came from, or you'll overwrite that radio's settings.
 
 ### default-channels.csv
