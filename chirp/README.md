@@ -85,9 +85,9 @@ On F4HWN, 0.5 W is **LOW 4** and 2.0 W is **MID**. Check one channel's Power col
 ## Loading a file
 
 1. In CHIRP, download from the radio first (`Radio → Download From Radio`) and save that image as your backup.
-2. With the radio's tab selected, `File → Import` the CSV. Check that the import dialog puts each channel at the memory in its Location column.
-3. Or open the CSV with `File → Open` and copy rows across. Pasting fills consecutive memories, so paste each run of consecutive rows at its own starting memory.
+2. Open the CSV with `File → Open`. It opens in its own tab. Row 0 is always empty (CHIRP's CSV format numbers memories from 0); ignore it.
+3. Select from the first channel to the last, including the empty rows between them, copy, and paste into the radio's tab at the memory with the same number as the first channel. Pasting fills consecutive memories, so keeping the empty rows keeps every channel at its own number. Check a few afterwards; if they don't line up, paste each run of consecutive rows separately.
 4. Fix anything the CSV can't carry: power, and scan lists for the profile files.
 5. Upload with `Radio → Upload To Radio`.
 
-Importing or pasting replaces whatever is in those memories, so check the Memories column above for clashes with channels you want to keep.
+Pasting replaces whatever is in those memories, so check the Memories column above for clashes with channels you want to keep.

@@ -77,7 +77,7 @@ CHIRP can import from:
 
 ### CSV templates
 
-Save as `.csv`, then in CHIRP select your radio's tab and `File → Import` it, checking each channel goes to the memory in its Location column. (Or open it with `File → Open` and copy and paste the rows across.)
+Save as `.csv` and open it in CHIRP with `File → Open` (ignore row 0, which is always empty). Then copy the rows into your radio's tab at the memory matching their Location: pasting fills consecutive memories, so where numbers skip, include the empty rows in your selection or paste each run separately.
 
 The Location numbers follow the scheme the files in `chirp/` use, so a frequency has the same memory number everywhere: marine channels at their channel number (Ch 16 is memory 16), weather at 91–95, ham at 101–117, airband from 121, and FRS at 200 + channel. See [chirp/README.md](chirp/README.md).
 
