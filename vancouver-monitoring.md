@@ -1,6 +1,6 @@
 # Vancouver Monitoring & Scanning
 
-A field guide to listening around downtown Vancouver with a UV-K5 V3 on F4HWN v7: the False Creek ferries, the harbour floatplanes and SeaBus, BC Ferries, and YVR. It uses the radio's five configuration banks, one per outing, set up as described in the main guide's [Multi-Profile Setup](14-multi-profile.md) chapter.
+A field guide to listening around downtown Vancouver with a UV-K5 V3 on F4HWN Fusion v8: the False Creek ferries, the harbour floatplanes and SeaBus, BC Ferries, and YVR. It uses the radio's five configuration banks, one per outing, set up as described in the main guide's [Multi-Profile Setup](14-multi-profile.md) chapter.
 
 > **Everything here is receive only.** The UV-K5 isn't approved for marine, aviation or business radio, and transmitting on them is illegal without the right licence and radio. Set **F Lock** to **DISABLE ALL**, or **CA HAM** if you're licensed (see [Transmit protection](14-multi-profile.md#other-settings-to-check-in-each-bank)).
 >

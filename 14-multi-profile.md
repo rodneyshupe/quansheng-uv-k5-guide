@@ -1,6 +1,6 @@
 # 14 · Multi-Profile Setup (Multiconfig)
 
-F4HWN v7 can hold **five separate radio setups** and switch between them from the menu, with no computer. Each setup, called a *configuration bank*, has its own channels, scan lists and settings. You might keep one for airband, one for marine and one for ham, and load whichever one you need when you go out.
+F4HWN Fusion (v7 and v8) can hold **five separate radio setups** and switch between them from the menu, with no computer. Each setup, called a *configuration bank*, has its own channels, scan lists and settings. You might keep one for airband, one for marine and one for ham, and load whichever one you need when you go out.
 
 This chapter explains how banks work and how to program them. For a worked Vancouver example with ready-made channel files, see the separate [Vancouver Monitoring & Scanning](vancouver-monitoring.md) document.
 
@@ -8,12 +8,12 @@ This chapter explains how banks work and how to program them. For a worked Vanco
 
 | Requirement | Why |
 |---|---|
-| **UV-K5 V3 or UV-K1** (PY32F071 chip) | Multiconfig lives in the radio's larger external flash. The original UV-K5 (DP32G030) can't run v7. See [04](04-custom-firmware.md#step-0-identify-your-hardware) to identify yours. |
-| **F4HWN v7 (Fusion edition)** from [armel/uv-k1-k5v3-firmware-custom][fw] | Fusion is the everyday edition with Multiconfig. The UV-K5 V1 builds of F4HWN don't have it. |
-| **CHIRP with the matching F4HWN driver** (`f4hwn.chirp.v7.0.0.py`) | The built-in UV-K5 driver opens F4HWN radios read-only. See [03](03-programming-chirp.md). |
+| **UV-K5 V3 or UV-K1** (PY32F071 chip) | Multiconfig lives in the radio's larger external flash. The original UV-K5 (DP32G030) can't run this firmware. See [04](04-custom-firmware.md#step-0-identify-your-hardware) to identify yours. |
+| **F4HWN Fusion v8** (or v7) from [armel/uv-k1-k5v3-firmware-custom][fw] | From v8.0.0, Fusion is the only edition. The UV-K5 V1 builds of F4HWN don't have Multiconfig. Upgrading from v7: see [04](04-custom-firmware.md#upgrading-f4hwn-fusion-from-v7-to-v8-v3--uv-k1). |
+| **CHIRP with the F4HWN driver from the same release** (`f4hwn.chirp.k1-k5v3.v8.0.0.py` for v8.0.0) | The built-in UV-K5 driver opens F4HWN radios read-only. See [03](03-programming-chirp.md). |
 | **[UV Studio][uvstudio]** in Chrome or Edge (optional) | For a full backup of every bank before you start. |
 
-To check, open **MENU → SysInf**. The first page shows the firmware version, edition, and **SLOT** and **CFG** badges, e.g. `F4HWN v7.0.0 SLOT M CFG M Fusion`.
+To check, open **MENU → SysInf**. The first page shows the firmware version and edition, and **SLOT** and **CFG** badges: the running firmware slot and configuration bank (`M` means Main).
 
 ## How banks work
 

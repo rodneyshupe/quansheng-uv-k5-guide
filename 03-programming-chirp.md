@@ -36,9 +36,9 @@ Many UV-K5 bundles include a cable. Quansheng-branded cables are usually CH340.
 
 [NewChirp](https://newchirp.net/) ([source](https://github.com/ricktek954/newchirp)) is a separate desktop app for macOS, Windows and Linux, written by an independent developer. It isn't part of the CHIRP project, but it uses CHIRP's radio drivers and reads and writes CHIRP CSV files.
 
-For a UV-K5 V3 or UV-K1 on F4HWN v7, **this guide uses CHIRP-next**. As of December 2026, NewChirp's support for these radios differs in these ways ([driver status](https://github.com/ricktek954/newchirp/blob/main/docs/DRIVER_STATUS.md)):
+For a UV-K5 V3 or UV-K1 on F4HWN Fusion, **this guide uses CHIRP-next**. As of December 2026, NewChirp's support for these radios differs in these ways ([driver status](https://github.com/ricktek954/newchirp/blob/main/docs/DRIVER_STATUS.md)):
 
-- **Experimental and untested on real radios.** Its "UV-K1 / UV-K5 V3 (F4HWN)" profile accepts F4HWN v6.3 and v7.0, but the project lists no hardware validation yet.
+- **Experimental and untested on real radios.** Its "UV-K1 / UV-K5 V3 (F4HWN)" profile accepts F4HWN v6.3 and v7.0 (v8.0 isn't listed), and the project lists no hardware validation yet.
 - **Channels only.** It handles frequencies, tones, modes, TX Lock and per-channel scan-list assignment. Radio-wide settings are hidden, so set ChDisp, ScnRev, scan-list names, priority channels and F Lock on the radio or in CHIRP-next.
 - **Multiconfig banks aren't mentioned.** Treat it like CHIRP: back up all banks with UV Studio first ([14](14-multi-profile.md)).
 - **Menu paths differ.** The `File → Load Module` and `View → Show Extra Fields` steps in this guide are CHIRP-next's.
@@ -62,7 +62,7 @@ The stock CHIRP UV-K5 driver expects stock-like memory layouts. Custom firmwares
 |----------|--------------|
 | Stock | Built-in **Quansheng UV-K5** |
 | Egzumer | Built-in **UV-K5 (egzumer)** in recent CHIRP builds, or load the `.py` module from the project's repo |
-| F4HWN | Load the F4HWN driver module from the F4HWN repo (`File → Load Module`). For V3 / UV-K1 radios, get the matching `f4hwn.chirp.vX.Y.Z.py` from [UV Studio](https://armel.github.io/uvstudio/) or the [V3 releases page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases). In CHIRP choose **UV-K1 & UV-K5 V3 (F4HWN)** |
+| F4HWN | Load the F4HWN driver module from the F4HWN repo (`File → Load Module`). For V3 / UV-K1 radios, each firmware release on the [V3 releases page](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases) includes its driver: `f4hwn.chirp.k1-k5v3.v8.0.0.py` for v8.0.0 (v7.0.0's was `f4hwn.chirp.v7.0.0.py`). **Use the driver from the same release as the firmware on your radio.** In CHIRP choose **UV-K1 & UV-K5 V3 (F4HWN)** |
 | Others | Check the firmware's README |
 
 > **Always re-download from the radio after flashing new firmware** before you upload anything. Don't upload an image made with a different driver.

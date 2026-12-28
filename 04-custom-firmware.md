@@ -23,7 +23,7 @@ Quansheng stock firmware
 | Firmware | Best for | Notes |
 |----------|----------|-------|
 | **F4HWN** (armel/uv-k5-firmware-custom) | **Most people. Start here.** | Actively maintained. Several editions (e.g. *Bandscope*, *Broadcast*, *Basic*, *RescueOps*) because everything won't fit in 64 KB. Its own CHIRP driver. |
-| **F4HWN for V3 / UV-K1** (armel/uv-k1-k5v3-firmware-custom) | **UV-K5 V3 and UV-K1 owners** | The F4HWN port for the newer PY32F071 radios. v7 has two editions: **Fusion** (everyday) and **Service**. The extra flash adds Multiboot (several firmwares), [Multiconfig](14-multi-profile.md) (five setups), and add-on apps. Managed with **UV Studio**. |
+| **F4HWN for V3 / UV-K1** (armel/uv-k1-k5v3-firmware-custom) | **UV-K5 V3 and UV-K1 owners** | The F4HWN port for the newer PY32F071 radios. From v8.0.0 there's one edition, **Fusion** (the Service edition was dropped). The extra flash adds Multiboot (several firmwares), [Multiconfig](14-multi-profile.md) (five setups), and add-on apps. Managed with **UV Studio**. |
 | **Egzumer** (egzumer/uv-k5-firmware-custom) | Stable classic | The project F4HWN grew from. Less active now, but very well documented. |
 | **fagci** builds (e.g. *s0v4*, *r3b0rn*) | **Receive-only explorers** | Spectrum and scanning focused. Some builds **disable TX completely**. |
 | **losehu** | **Si4732 HF mod** owners | Needs the **EEPROM upgrade**. Interface partly Chinese-first; check the docs. |
@@ -50,7 +50,7 @@ How to tell:
 1. Look at the **box/label/model sticker** and where and when it was bought.
 2. Put the radio in bootloader mode (below) and connect a web flasher. It reports the **bootloader version** (e.g. `2.00.06` on classic UV-K5s). Compare that with the firmware README.
 3. Check the firmware project's README and issue tracker for your exact model name.
-4. Already running F4HWN? **MENU → SysInf** names the firmware. On a V3 it reads something like `F4HWN v7.0.0 SLOT M CFG M Fusion`.
+4. Already running F4HWN? **MENU → SysInf** names the firmware. On a V3 the first page shows the version and edition (for example v8.0.0, Fusion) and the running **SLOT** and **CFG** bank.
 
 The model sticker isn't reliable: see the example in [01](01-hardware-overview.md#model-variants-check-yours-before-flashing).
 
@@ -117,6 +117,23 @@ Save the backup in **this repo** (e.g. `backups/calibration-YYYYMMDD.bin`) **and
 4. **Show channel names.** Set **ChDisp** (channel display mode) to **NAME + FREQ** so memories show names like `CH16` or `YHC TWR` with the frequency underneath. Set it on the radio (**MENU → ChDisp**) or in CHIRP under **Settings → Channel Display Mode (ChDisp)**, then upload. The options are FREQ, CH NUM, NAME and NAME + FREQ. Names only appear in memory mode, not VFO mode.
 5. Read the firmware's **key map**. Custom firmwares rebind keys (e.g. **F + 5** = spectrum, long-press keys for mode changes).
 
+### Upgrading F4HWN Fusion from v7 to v8 (V3 / UV-K1)
+
+The [v8.0.0 release notes](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases/tag/v8.0.0) give these steps:
+
+1. **Back up first:** save your channels with CHIRP and the **v7** driver (each Multiconfig bank you use), and back up calibration in UV Studio.
+2. In the current **UV Studio**, flash `f4hwn.fusion.v8.0.0.bin`. It's the only v8 firmware file; there's no Service edition.
+3. **Keep the cable connected.** Let UV Studio restart the radio, then write and verify the matching firmware assets.
+4. In UV Studio's **App Manager**, choose the **v8.0.0 catalog** and reinstall your apps. v7 apps don't run on v8 ([Add-on apps](#add-on-apps-v3--uv-k1-f4hwn-fusion)), and the spectrum analyzer is now the **Spectrum** app.
+5. In CHIRP, load the v8 driver, `f4hwn.chirp.k1-k5v3.v8.0.0.py` (it comes with the release), and **download a fresh image** before you edit or restore channels.
+
+A reset isn't normally needed coming from the official v7.0.0. **Don't upload an image saved under v7** to a radio running v8; the release notes warn never to upload a settings image made for another firmware version. Paste your channels into a fresh v8 download instead.
+
+Other v8 changes worth knowing:
+
+- The RX/TX log is now the **RF Log** app, and logging is off until you turn on the **RfLog** menu setting.
+- New Radio menu items: **MyCall** (your callsign; the welcome-message lines are no longer used for it) and **AprsRx**, **AprsAk**, **AprsBn** for APRS. **AprsAk** and **AprsBn** make the radio transmit on its own, so leave them off unless you're licensed.
+
 ---
 
 ## Using the spectrum analyzer (most custom firmwares)
@@ -158,12 +175,55 @@ Source: the F4HWN wiki's spectrum pages for the [UV-K5](https://github.com/armel
 
 ## Add-on apps (V3 / UV-K1, F4HWN Fusion)
 
-On V3 hardware, F4HWN Fusion can run small **overlay apps** from the radio's extra flash. Install them from the **Apps** view in [UV Studio](https://armel.github.io/uvstudio/), then start one with **F + 7**. Two are useful for listening:
+On V3 hardware, F4HWN Fusion can run small **overlay apps** from the radio's extra flash. Version 8.0.0 has 51 official apps. F4HWN calls all of them experimental.
 
-- **AIS RX** decodes ship-tracking data on marine Ch 87B/88B (161.975 / 162.025 MHz), the same data MarineTraffic shows. See [07](07-marine-vhf.md).
-- **ACARS RX** decodes short text messages that aircraft send on airband. The developer calls it bench-tested but not yet confirmed on live aircraft.
+- **Install:** in [UV Studio](https://armel.github.io/uvstudio/), open **Apps → Catalog** and choose **Install** on an app, or install all the official apps at once. You can also install a local `.app` file. A **Community** tab has apps F4HWN hasn't reviewed.
+- **Launch:** **F + 7** opens the launcher. Pick an app with **▲ / ▼** (or type its number) and press **MENU**. **EXIT** goes back to the launcher.
+- **Space:** the apps share 768 KiB of external flash. All 51 official apps fit together (648 KiB).
+- **Match the firmware version.** Apps built for v7 don't run on v8.0.0. After you flash v8.0.0, reinstall every app from the v8.0.0 catalog, and keep each `.app` file with the firmware release it came from. Reinstalling can reset an app's settings and history, especially APRS and Sonde. A mismatched app shows `UPDATE APP`, `UPDATE FIRMWARE`, `REINSTALL APP` or `NOT SUPPORTED`.
 
-Apps are experimental. Use the `.app` files from the same release as your firmware.
+### Receive and decode
+
+| App | Does |
+|-----|------|
+| **Spectrum** | The spectrum analyzer. Install it for **F + 5** to work ([keys](#f4hwn-spectrum-keys)) |
+| **Spectrum3D** | Scrolling 3D view of the spectrum |
+| **AIS RX** | Decodes ship-tracking data on marine Ch 87B/88B (161.975 / 162.025 MHz), the same data MarineTraffic shows. See [07](07-marine-vhf.md) |
+| **DSC RX** | Marine digital selective calling on Ch 70. Bench-tested; not yet confirmed on live traffic |
+| **ATIS RX** | Station identities on European inland waterways (not airport ATIS) |
+| **ACARS RX** | Short text messages that aircraft send on airband. Keeps the last three. See [06](06-airband.md) |
+| **POCSAG RX** | Pager messages, 512 and 1200 baud |
+| **EPIRB 406** / **Scan 406** | Decodes 406 MHz distress-beacon bursts / scans the 406 MHz beacon channels and hands bursts to EPIRB 406 |
+| **Sonde** | Weather-balloon radiosonde decoder (M10, M20, MRZ, RS41, or Auto). The single-type apps **Sonde M10**, **M20**, **MRZ** and **RS41** are also in the catalog; Sonde replaces them |
+| **CW Decode** | Decodes Morse code |
+| **Broadcast FM** | FM broadcast receiver with memories and station scan |
+| **AF Scope** / **AF Spectro** | Oscilloscope / audio spectrum and sonogram of the received audio. **MENU** switches between them |
+| **Fox Hunt** / **Sig Finder** | Signal-strength and direction-finding aids. Sig Finder also detects distress homers |
+| **GeoNav** / **QR Map** | Bearing and distance to a position from Sonde or APRS / that position as a map QR code |
+| **RF Log** | Browses the receive and transmit log (newest 512). Turn on the **RfLog** menu setting first |
+
+### Apps that transmit
+
+These need a licence that covers the frequency and mode: for most of them, an amateur licence ([09](09-ham-radio.md)).
+
+| App | Does |
+|-----|------|
+| **APRS** | APRS receive, position beacons, messages and digipeater. Background receive (the **AprsRx** setting) is off by default |
+| **KISS TNC** | Makes the radio a packet modem over USB-C for APRSdroid or another KISS app |
+| **CW Keyer** / **CW Mem** / **CW USB** | Sends Morse with the PTT or side keys / from nine stored messages / from a USB-C straight key or paddle |
+| **Beacon** | Morse beacon, fox-hunt style |
+| **SSTV** | Sends the boot logo as a picture, and receives black-and-white SSTV in 14 modes |
+| **ToneCall** | Selective-calling tone sequences (ZVEI or CCIR) |
+| **Beam** / **AirCopy** | Copy one channel / channels and settings to another radio over the air. AirCopy uses 434.500 MHz at the lowest power, and both radios need the same firmware build and AirCopy version |
+| **PMR446** | The 16 channels of Europe's licence-free 446 MHz walkie-talkie service. **Don't transmit on it in North America**: 446 MHz is a ham band here. F4HWN also says the intended use is receive only |
+
+### Utilities, games and demos
+
+- **Utilities:** **ChannelBook** (browse the active bank by scan list, name or memory range), **CW Mem Edit** (edit the CW Mem messages and your callsign), **CW Trainer** (Morse practice, no transmitting), **Flash Map** (what's stored in the external flash), **SystemInfo** (firmware, hardware, battery and memory) and **Resistor** (colour-code calculator).
+- **Games:** Breakout, Hell Maze, Minesweeper, Rapid Roll, Snake, Sokoban, Space Impact and Tetris.
+- **Demos:** Cube3D, Plasma and **Bad Apple**, a 3-minute animated video. At 46 pages (184 KiB) it's by far the largest app, so skip it if you're short of space.
+
+Sources: the [v8.0.0 release notes](https://github.com/armel/uv-k1-k5v3-firmware-custom/releases/tag/v8.0.0) and the F4HWN wiki's [Overlay applications](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Overlay-applications) and [Overlay apps](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Overlay-apps) pages.
 
 ## TX unlock: read this
 
