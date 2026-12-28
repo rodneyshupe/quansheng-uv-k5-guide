@@ -175,7 +175,7 @@ Source: the F4HWN wiki's spectrum pages for the [UV-K5](https://github.com/armel
 
 ## Add-on apps (V3 / UV-K1, F4HWN Fusion)
 
-On V3 hardware, F4HWN Fusion can run small **overlay apps** from the radio's extra flash. Version 8.0.0 has 51 official apps. F4HWN calls all of them experimental.
+On V3 hardware, F4HWN Fusion can run small **overlay apps** from the radio's extra flash. Version 8.0.0 has 51 official apps. F4HWN calls all of them experimental. How to use each one is in [15 · F4HWN Fusion Apps](15-apps.md).
 
 - **Install:** in [UV Studio](https://armel.github.io/uvstudio/), open **Apps → Catalog** and choose **Install** on an app, or install all the official apps at once. You can also install a local `.app` file. A **Community** tab has apps F4HWN hasn't reviewed.
 - **Launch:** **F + 7** opens the launcher. Pick an app with **▲ / ▼** (or type its number) and press **MENU**. **EXIT** goes back to the launcher.
@@ -191,7 +191,7 @@ On V3 hardware, F4HWN Fusion can run small **overlay apps** from the radio's ext
 | **AIS RX** | Decodes ship-tracking data on marine Ch 87B/88B (161.975 / 162.025 MHz), the same data MarineTraffic shows. See [07](07-marine-vhf.md) |
 | **DSC RX** | Marine digital selective calling on Ch 70. Bench-tested; not yet confirmed on live traffic |
 | **ATIS RX** | Station identities on European inland waterways (not airport ATIS) |
-| **ACARS RX** | Short text messages that aircraft send on airband. Keeps the last three. See [06](06-airband.md) |
+| **ACARS RX** | Short text messages that aircraft send on airband. Keeps about 30–200 messages, even after power-off. See [06](06-airband.md) |
 | **POCSAG RX** | Pager messages, 512 and 1200 baud |
 | **EPIRB 406** / **Scan 406** | Decodes 406 MHz distress-beacon bursts / scans the 406 MHz beacon channels and hands bursts to EPIRB 406 |
 | **Sonde** | Weather-balloon radiosonde decoder (M10, M20, MRZ, RS41, or Auto). The single-type apps **Sonde M10**, **M20**, **MRZ** and **RS41** are also in the catalog; Sonde replaces them |

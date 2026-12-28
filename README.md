@@ -22,6 +22,7 @@ Each [release](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases) in
 
 | # | Guide | What's in it |
 |---|-------|--------------|
+| 00 | [Quick Start](00-quick-start.md) | UV-K5 V3 from the box to F4HWN Fusion v8, apps, profiles and everyday use |
 | 01 | [Hardware Overview](01-hardware-overview.md) | Variants, chips, what the radio can and can't do |
 | 02 | [Basic Operation (Stock Firmware)](02-basic-operation.md) | Buttons, VFO vs memory, menus, scanning |
 | 03 | [Programming with CHIRP](03-programming-chirp.md) | Cable, drivers, loading channels from a computer |
@@ -36,6 +37,7 @@ Each [release](https://github.com/rodneyshupe/quansheng-uv-k5-guide/releases) in
 | 12 | [Troubleshooting](12-troubleshooting.md) | Bricked radio, cable issues, bad reception |
 | 13 | [Resources](13-resources.md) | Links, communities, videos |
 | 14 | [Multi-Profile Setup](14-multi-profile.md) | F4HWN Fusion configuration banks and scan lists |
+| 15 | [F4HWN Fusion Apps](15-apps.md) | How to use each overlay app: spectrum, ship and aircraft decoders, sondes, AirCopy |
 
 **Separate local guide:** [Vancouver Monitoring & Scanning](vancouver-monitoring.md): five ready-made profiles for False Creek, the harbour, BC Ferries and YVR.
 
