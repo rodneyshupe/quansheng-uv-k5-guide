@@ -85,7 +85,7 @@ Each bank has its own **24 scan lists**. Scan lists matter more here than on sto
 **In CHIRP:**
 
 - **View → Show Extra Fields** shows a **Scanlists** column for each channel. Set it there.
-- **Settings** holds the list names, the default list to scan (**Default Scan Lists (SList)**), the MIX selection, and the priority channels.
+- **Settings → Scan Lists** holds the list names (**Scan List Name 1–24**, 3 characters each), the default list to scan (**Default Scan Lists (ScList)**), and the priority channels. The MIX selection is under **Settings → Mixed Scan Lists**.
 - **CSV files can't carry scan list assignments.** They're lost on paste, so set the Scanlists column after pasting. The CSV files in this repo note the intended list in each row's comment, e.g. `[L1 MAR]`.
 
 **On the radio:**

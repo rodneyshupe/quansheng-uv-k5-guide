@@ -173,16 +173,16 @@ Repeat this step for each profile, starting with **CFG M**.
 3. **File → Save As…** right away, named after the profile, e.g. `cfg-m-vancouver_bc_full.img`. This is that profile's backup.
 4. **File → Open** the profile's CSV. It opens in its own tab, with one row per memory number. **Ignore row 0:** CHIRP's CSV format numbers memories from 0, so that row is always there and always empty. Empty rows also show where the file skips numbers.
 5. Copy the channels across. CHIRP pastes into consecutive memories from the row you select, and these files have gaps (marine channels sit at their channel number, so Ch 16 is memory 16). So in the CSV tab, select from the first channel down to the last, **including the empty rows in between**, and copy. In the radio tab, select the memory with the same number as the first channel (for example 6) and paste. Then check a few: Ch 16 should be on memory 16, FRS 1 on 201. If they don't line up, paste each run of consecutive rows at its own starting memory instead.
-6. **View → Show Extra Fields** to show the **Scanlists** column. Set each channel's list from the tag at the end of its comment: `[L1 MAR]` → list 1, `[L2 FRS]` → list 2. Set channels tagged `[skip]` (ATIS, weather broadcasts) to **OFF**. CSV files can't carry scan lists, so this step is always manual.
-7. *Optional:* turn on **TX Lock** for channels you won't transmit on. With **F Lock** set in Step 6 (DISABLE ALL or CA HAM), airband, marine and FRS are already blocked, so this is extra protection in case F Lock is ever loosened. CSV files can't carry it, but you can set a whole block at once: click the first row, Shift-click the last (airband is 121–167 in every profile), open **Properties** and turn on **TX Lock**. Saving the profile's `.img` afterwards keeps it for next time.
-8. Open **Settings** and set:
-   - the scan list names (`MAR`, `FRS`, … as in the table above);
+6. **Name the scan lists.** Click **Settings** in the left-hand panel, then **Scan Lists**. Below the first few entries are 24 boxes, **Scan List Name 1** to **Scan List Name 24**. Type the profile's names from the table above, **3 characters at most** (for CFG M: 1 `MAR`, 2 `HAM`, 3 `AIR`, 4 `FRS`), and leave unused lists empty. On the same page:
+   - **Default Scan Lists (ScList)** → the profile's main list, or **ALL**;
+   - **Priority Channel Scan**, **Priority Channel 1** and **2** if you want them (Ch 16 for marine profiles, the tower for air profiles).
+7. **View → Show Extra Fields** to show the **Scanlists** column. Set each channel's list from the tag at the end of its comment: `[L1 MAR]` → list 1, `[L2 FRS]` → list 2. Set channels tagged `[skip]` (ATIS, weather broadcasts) to **OFF**. CSV files can't carry scan lists, so this step is always manual. The dropdown may still say `List [1]` rather than `MAR [1]` until you upload and download again; the number is what counts.
+8. *Optional:* turn on **TX Lock** for channels you won't transmit on. With **F Lock** set in [Step 6](#step-6-lock-transmit) (DISABLE ALL or CA HAM), airband, marine and FRS are already blocked, so this is extra protection in case F Lock is ever loosened. CSV files can't carry it, but you can set a whole block at once: click the first row, Shift-click the last (airband is 121–167 in every profile), open **Properties** and turn on **TX Lock**. Saving the profile's `.img` afterwards keeps it for next time.
+9. In **Settings → Basic Settings**, set:
    - **Channel Display Mode (ChDisp)** → **NAME + FREQ**;
-   - scan resume (**ScnRev**) → **CARRIER**, 2–3 seconds;
-   - **Default Scan Lists (SList)** → the profile's main list;
-   - priority channels if you want them (Ch 16 for marine profiles, the tower for air profiles).
-9. **Radio → Upload To Radio**. The radio restarts when it's done.
-10. Check a few channels on the radio: names show, and the mode (AM for airband, FM for marine) is right.
+   - **Scan Resume Mode (ScnRev)** → **CARRIER**, 2–3 seconds (for example `CARRIER 02s:000ms`).
+10. **Radio → Upload To Radio**. The radio restarts when it's done.
+11. Check a few channels on the radio: names show, and the mode (AM for airband, FM for marine) is right.
 
 [Vancouver Monitoring](vancouver-monitoring.md#settings-for-all-five-banks) lists the settings it uses in every profile, and [14](14-multi-profile.md#program-each-bank-with-chirp) explains the process in more depth.
 

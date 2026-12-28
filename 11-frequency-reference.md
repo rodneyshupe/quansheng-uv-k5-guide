@@ -188,34 +188,34 @@ Below is a shorter starter set.
 > These rows leave Duplex blank. Turn on **TX Lock** for the marine and air channels after you import (see [receive-only channels](03-programming-chirp.md#csv-templates) in the CHIRP chapter).
 
 ```csv
-Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,Mode,TStep,Skip,Comment
-11,CH11 VTS,156.550000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Victoria Traffic Georgia St
-12,CH12 VTS,156.600000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Vancouver Harbour traffic
-16,CH16,156.800000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Distress/calling
-21,CH21B CMB,161.650000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,CG marine bcast Mt Parke
-22,CH22A CG,157.100000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Coast Guard
-26,CH26 CG,161.900000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,MCTS coast side
-66,CH66A,156.325000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Marinas 1W
-68,CH68,156.425000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Pleasure craft
-74,CH74 VTS,156.725000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Victoria Traffic Fraser R
-83,CH83A CG,157.175000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Coast Guard working
-91,WX1 CMB,162.550000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,CG marine bcast Watts Pt
-93,WX3 CMB,162.475000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,CG marine bcast Bowen Is
-101,VE7RPT,146.940000,-,0.600000,Tone,136.5,136.5,023,NN,FM,5.00,,Mt Seymour
-103,VE7RHS,145.270000,-,0.600000,Tone,100.0,100.0,023,NN,FM,5.00,,UBC
-105,VE7RVF,145.450000,-,0.600000,Tone,100.0,100.0,023,NN,FM,5.00,,Mt Fromme
-110,VA7DTR,444.650000,+,5.000000,Tone,100.0,100.0,023,NN,FM,12.50,,Chinatown
-112,CALL 2M,146.520000,,0.000000,,88.5,88.5,023,NN,FM,5.00,,2m simplex call
-113,CALL 70CM,446.000000,,0.000000,,88.5,88.5,023,NN,FM,12.50,,70cm simplex call
-121,GUARD,121.500000,,0.000000,,88.5,88.5,023,NN,AM,25.00,,Air emergency
-124,YHC TWR,118.400000,,0.000000,,88.5,88.5,023,NN,AM,25.00,,Harbour floatplane twr/ATF
-125,YHC ATIS,126.800000,,0.000000,,88.5,88.5,023,NN,AM,25.00,,Harbour ATIS
-127,HELIPORT,122.350000,,0.000000,,88.5,88.5,023,NN,AM,25.00,,Harbour heliport
-130,YVR ATIS,124.600000,,0.000000,,88.5,88.5,023,NN,AM,25.00,,YVR ATIS
-134,YVR TWR S,118.700000,,0.000000,,88.5,88.5,023,NN,AM,25.00,,YVR tower south
-135,YVR TWR N,119.550000,,0.000000,,88.5,88.5,023,NN,AM,25.00,,YVR tower north
-137,YVR ARR O,128.600000,,0.000000,,88.5,88.5,023,NN,AM,25.00,,YVR arrival outer
-139,YVR DEP S,132.300000,,0.000000,,88.5,88.5,023,NN,AM,25.00,,YVR departure south
+Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE
+11,CH11 VTS,156.550000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Victoria Traffic Georgia St,,,,
+12,CH12 VTS,156.600000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Vancouver Harbour traffic,,,,
+16,CH16,156.800000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Distress/calling,,,,
+21,CH21B CMB,161.650000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,CG marine bcast Mt Parke,,,,
+22,CH22A CG,157.100000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Coast Guard,,,,
+26,CH26 CG,161.900000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,MCTS coast side,,,,
+66,CH66A,156.325000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Marinas 1W,,,,
+68,CH68,156.425000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Pleasure craft,,,,
+74,CH74 VTS,156.725000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Victoria Traffic Fraser R,,,,
+83,CH83A CG,157.175000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Coast Guard working,,,,
+91,WX1 CMB,162.550000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,S,0.5W,CG marine bcast Watts Pt,,,,
+93,WX3 CMB,162.475000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,S,0.5W,CG marine bcast Bowen Is,,,,
+101,VE7RPT,146.940000,-,0.600000,Tone,136.5,136.5,023,NN,023,Tone->Tone,FM,5.00,,2.0W,Mt Seymour,,,,
+103,VE7RHS,145.270000,-,0.600000,Tone,100.0,100.0,023,NN,023,Tone->Tone,FM,5.00,,2.0W,UBC,,,,
+105,VE7RVF,145.450000,-,0.600000,Tone,100.0,100.0,023,NN,023,Tone->Tone,FM,5.00,,2.0W,Mt Fromme,,,,
+110,VA7DTR,444.650000,+,5.000000,Tone,100.0,100.0,023,NN,023,Tone->Tone,FM,12.50,,2.0W,Chinatown,,,,
+112,CALL 2M,146.520000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,2.0W,2m simplex call,,,,
+113,CALL 70CM,446.000000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,12.50,,2.0W,70cm simplex call,,,,
+121,GUARD,121.500000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,,0.5W,Air emergency,,,,
+124,YHC TWR,118.400000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,,0.5W,Harbour floatplane twr/ATF,,,,
+125,YHC ATIS,126.800000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,S,0.5W,Harbour ATIS,,,,
+127,HELIPORT,122.350000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,,0.5W,Harbour heliport,,,,
+130,YVR ATIS,124.600000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,S,0.5W,YVR ATIS,,,,
+134,YVR TWR S,118.700000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,,0.5W,YVR tower south,,,,
+135,YVR TWR N,119.550000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,,0.5W,YVR tower north,,,,
+137,YVR ARR O,128.600000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,,0.5W,YVR arrival outer,,,,
+139,YVR DEP S,132.300000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,,0.5W,YVR departure south,,,,
 ```
 
 ### Sources
