@@ -1,6 +1,6 @@
 # 11 · Frequency Quick Reference
 
-> North America focused. The **Mem** column is the memory number in [chirp/vancouver-bc.csv](chirp/vancouver-bc.csv) (— = not programmed). **Add your local airport, repeaters and marine channels** to the "Local" section.
+> North America focused. The **Mem** column is the memory number in [chirp/profiles/cfg-m-vancouver_bc_full.csv](chirp/profiles/cfg-m-vancouver_bc_full.csv) (— = not programmed). **Add your local airport, repeaters and marine channels** to the "Local" section.
 
 ## Quick table
 
@@ -83,7 +83,7 @@ CHIRP file: [chirp/frs.csv](chirp/frs.csv). It sets every channel to 0.5 W.
 | 142 / 143 / 144 / 145 | Center (overhead) | 133.700 / 134.400 / 134.800 / 125.950 | Vancouver Centre S / N / W / E |
 | 146 | Pacific Radio FIC | 123.150 | Flight information |
 
-Also listed by [RadioReference][rr-yvr], and in the YVR profile of [Vancouver Monitoring & Scanning](vancouver-monitoring.md) but not in the full CSV: Tower outer 124.025, Tower backup 120.150, and ILS monitors 120.500 / 120.800 / 128.175.
+Also listed by [RadioReference][rr-yvr], and in the full CSV: Tower outer 124.025 (mem 154), Tower backup 120.150 (155), ILS monitors 120.500 / 120.800 / 128.175 (156–158), and an older arrival frequency, 134.225 (159), that may no longer be in use.
 
 ### Airport: CYHC Vancouver Harbour float-plane base (Coal Harbour, ~2 km N)
 Probably the busiest traffic you'll hear downtown: Harbour Air and Seair floatplanes, plus Helijet.
@@ -96,7 +96,7 @@ Probably the busiest traffic you'll hear downtown: Harbour Air and Seair floatpl
 | 127 | Harbour heliport | 122.350 | Helijet, beside Waterfront Station |
 | 128 / 129 | Helijet ops | 130.050 / 131.250 | Company |
 
-Others nearby: **CZBB Boundary Bay** Tower 118.100 (mem 147), Ground 124.300 (148), ATIS 125.500 (149). **CYPK Pitt Meadows** Tower 126.300 (150), Ground 123.800 (151), ATIS 125.000 (152).
+Others nearby: **CZBB Boundary Bay** Tower 118.100 (mem 147), outer Tower 127.600 (160), Ground 124.300 (148), ATIS 125.500 (149). **CYPK Pitt Meadows** Tower 126.300 (150), Ground 123.800 (151), ATIS 125.000 (152). **CYNJ Langley** Tower 119.000 (161), Ground 121.900 (162), ATIS 124.500 (163). **CYXX Abbotsford** Tower 119.400 (164), outer Tower 121.000 (165), Ground 121.800 (166), ATIS 119.800 (167). Their sources are in [Vancouver Monitoring: Airports](vancouver-monitoring.md#cfg-4-airports).
 
 ### Repeaters (2 m / 70 cm FM; licence needed to TX)
 | Mem | Callsign | Output | Offset | Tone | Location |
@@ -171,16 +171,17 @@ Note: police, fire and ambulance in Metro Vancouver (E-Comm) are encrypted digit
 
 ### CHIRP channel file
 
-For smaller per-outing channel sets (False Creek, harbour, BC Ferries, YVR) loaded into separate F4HWN configuration banks, see [Vancouver Monitoring & Scanning](vancouver-monitoring.md).
-
-**Full list:** [chirp/vancouver-bc.csv](chirp/vancouver-bc.csv) has 99 channels:
+**Full list:** [chirp/profiles/cfg-m-vancouver_bc_full.csv](chirp/profiles/cfg-m-vancouver_bc_full.csv) has 135 channels. It's the CFG M profile in [Vancouver Monitoring & Scanning](vancouver-monitoring.md), which also has smaller sets for particular outings (False Creek, the harbour, BC Ferries, airports), but it works on its own in any UV-K5 too:
 
 | Memories | Contents |
 |---|---|
 | 1–88 | Marine. **Memory number = channel number** (4 = 04A, 21 = 21B, 22 = 22A, 83 = 83A), so you can type the channel straight in on the keypad |
 | 91–95 | Weather and Coast Guard marine broadcasts: WX1–WX4 (91–94), 83B (95) |
 | 101–117 | Ham repeaters, simplex, APRS, ISS, SO-50 |
-| 121–153 | Air (AM) |
+| 121–167 | Air (AM). 154–167 are the extra YVR channels and the Langley and Abbotsford airports |
+| 201–222 | FRS channels 1–22 (memory = 200 + channel) |
+
+Each comment ends in a scan-list tag (`[L1 MAR]`, `[L2 HAM]`, `[L3 AIR]`, `[L4 FRS]`) or `[skip]` for weather and ATIS broadcasts.
 
 Below is a shorter starter set.
 

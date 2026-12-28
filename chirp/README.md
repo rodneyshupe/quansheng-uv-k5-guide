@@ -7,14 +7,16 @@ These are channel lists for the Quansheng UV-K5 and UV-K1, ready to load into [C
 | File | Channels | Memories | What it is | Described in |
 |------|---------:|----------|------------|--------------|
 | [default-channels.csv](default-channels.csv) | 17 | 1–17 | The factory channels the radio ships with (70 cm and 2 m filler) | [02 · Factory channels](../02-basic-operation.md#factory-channels) |
-| [frs.csv](frs.csv) | 22 | 1–22 | The 22 FRS/GMRS channels, NFM | [11 · Licence-free: FRS](../11-frequency-reference.md#licence-free-frs-462467-mhz) |
-| [vancouver-bc.csv](vancouver-bc.csv) | 99 | 4–153 | Everything for Vancouver: marine, weather, ham, airband | [11 · CHIRP channel file](../11-frequency-reference.md#chirp-channel-file) |
-| [profiles/cfg-m-false-creek.csv](profiles/cfg-m-false-creek.csv) | 35 | 1–52 | False Creek ferries and marinas, plus FRS | [Vancouver Monitoring: CFG M](../vancouver-monitoring.md#cfg-m-false-creek-ferries-and-marinas) |
-| [profiles/cfg-1-harbour.csv](profiles/cfg-1-harbour.csv) | 41 | 1–62 | Vancouver Harbour: floatplanes, heliport, SeaBus, FRS | [Vancouver Monitoring: CFG 1](../vancouver-monitoring.md#cfg-1-vancouver-harbour) |
-| [profiles/cfg-2-bc-ferries.csv](profiles/cfg-2-bc-ferries.csv) | 18 | 1–28 | BC Ferries terminals and the Strait | [Vancouver Monitoring: CFG 2](../vancouver-monitoring.md#cfg-2-bc-ferries) |
-| [profiles/cfg-3-yvr.csv](profiles/cfg-3-yvr.csv) | 20 | 1–31 | YVR airport, tower and approach (AM) | [Vancouver Monitoring: CFG 3](../vancouver-monitoring.md#cfg-3-yvr-airport) |
+| [frs.csv](frs.csv) | 22 | 201–222 | The 22 FRS/GMRS channels, NFM | [11 · Licence-free: FRS](../11-frequency-reference.md#licence-free-frs-462467-mhz) |
+| [profiles/cfg-m-vancouver_bc_full.csv](profiles/cfg-m-vancouver_bc_full.csv) | 135 | 4–222 | Everything for Vancouver: marine, weather, ham, airband, FRS. Also works on its own | [Vancouver Monitoring: CFG M](../vancouver-monitoring.md#cfg-m-everything), [11 · CHIRP channel file](../11-frequency-reference.md#chirp-channel-file) |
+| [profiles/cfg-1-false-creek.csv](profiles/cfg-1-false-creek.csv) | 35 | 6–222 | False Creek ferries and marinas, plus FRS | [Vancouver Monitoring: CFG 1](../vancouver-monitoring.md#cfg-1-false-creek-ferries-and-marinas) |
+| [profiles/cfg-2-harbour.csv](profiles/cfg-2-harbour.csv) | 41 | 6–222 | Vancouver Harbour: floatplanes, heliport, SeaBus, FRS | [Vancouver Monitoring: CFG 2](../vancouver-monitoring.md#cfg-2-vancouver-harbour) |
+| [profiles/cfg-3-bc-ferries.csv](profiles/cfg-3-bc-ferries.csv) | 18 | 6–188 | BC Ferries terminals and the Strait | [Vancouver Monitoring: CFG 3](../vancouver-monitoring.md#cfg-3-bc-ferries) |
+| [profiles/cfg-4-airports.csv](profiles/cfg-4-airports.csv) | 40 | 121–167 | Airports: YVR tower and approach, Boundary Bay, Pitt Meadows, Langley, Abbotsford, Vancouver Harbour (AM) | [Vancouver Monitoring: CFG 4](../vancouver-monitoring.md#cfg-4-airports) |
 
-The `profiles/` files are meant to go in separate F4HWN configuration banks, one file per bank. See [14 · Multi-Profile Setup](../14-multi-profile.md).
+The `profiles/` files are meant to go in separate F4HWN configuration banks, one file per bank, numbered to match: `cfg-m-…` goes in CFG M, `cfg-1-…` in CFG 1, and so on.
+
+Every file uses the same memory numbers: a frequency has one number wherever it appears. `default-channels.csv` keeps the factory numbers 1–17. None of its frequencies are in another file, but loading it into a profile overwrites marine memories 4–17. Marine channels sit at their channel number (Ch 16 is memory 16), weather at 91–95, ham at 101–117, airband at 121–167, BC Ferries' business channels at 181–188, and FRS above everything: FRS channel *n* is memory 200 + *n* (201–222). `cfg-m-vancouver_bc_full.csv` holds every channel except the BC Ferries business ones. See [14 · Multi-Profile Setup](../14-multi-profile.md).
 
 The two `f4hwn.chirp.k1-k5v3.*.py` files are the F4HWN CHIRP drivers for V3 / UV-K1 radios, v7.0.0 and v8.0.0 (load one with `File → Load Module`). Use the one that matches the firmware on your radio. They keep their own GPL licence.
 
@@ -26,22 +28,23 @@ Use it to put the factory channels back after you've overwritten them. The setti
 
 ### frs.csv
 
-All 22 FRS channels, named `FRS 1` to `FRS 22`, in channel order: memory number = FRS channel number. They're NFM (12.5 kHz), simplex, no tones, 12.5 kHz step. The comments on channels 8–14 note their 0.5 W limit.
+All 22 FRS channels, named `FRS 1` to `FRS 22`, in channel order at memories 201–222 (memory = 200 + FRS channel), the same numbers the profiles use. They're NFM (12.5 kHz), simplex, no tones, 12.5 kHz step. The comments on channels 8–14 note their 0.5 W limit.
 
 The UV-K5 isn't certified for FRS, so transmitting on these channels with it isn't strictly legal; read the caveats in [chapter 11](../11-frequency-reference.md#licence-free-frs-462467-mhz) first. The file sets 0.5 W. To talk to an FRS radio that uses a "privacy code", set the matching CTCSS or DCS tone.
 
-### vancouver-bc.csv
+### profiles/cfg-m-vancouver_bc_full.csv
 
-The full list for downtown Vancouver. Memory numbers are grouped by service:
+The full list for downtown Vancouver, used as the CFG M profile. It loads into a radio without profiles too. Memory numbers are grouped by service:
 
 | Memories | Contents |
 |----------|----------|
 | 1–88 | Marine. Memory number = channel number (4 = 04A, 21 = 21B, 22 = 22A, 83 = 83A) |
 | 91–95 | Weather and Coast Guard marine broadcasts |
 | 101–117 | Ham repeaters, simplex, APRS, ISS, SO-50 |
-| 121–153 | Airband (AM) |
+| 121–167 | Airband (AM) |
+| 201–222 | FRS 1–22 |
 
-Everything except the ham channels is receive only.
+Everything except the ham and FRS channels is receive only; read the FRS caveats before transmitting there.
 
 ### profiles/*.csv
 
@@ -73,7 +76,7 @@ Power is set like this:
 | Channels | Power | Why |
 |----------|-------|-----|
 | Factory channels | 5.0 W | What the radio ships with |
-| Ham repeaters and simplex (vancouver-bc.csv 101–113) | 2.0 W | Enough for the local repeaters; raise it if you can't get in |
+| Ham repeaters and simplex (cfg-m-vancouver_bc_full.csv 101–113) | 2.0 W | Enough for the local repeaters; raise it if you can't get in |
 | FRS | 0.5 W | The lowest FRS limit |
 | Everything else (receive only) | 0.5 W | Keeps power low if you transmit by mistake |
 
@@ -82,9 +85,9 @@ On F4HWN, 0.5 W is **LOW 4** and 2.0 W is **MID**. Check one channel's Power col
 ## Loading a file
 
 1. In CHIRP, download from the radio first (`Radio → Download From Radio`) and save that image as your backup.
-2. Open the CSV with `File → Open`. It opens in its own tab.
-3. Select the rows you want, copy them, and paste them into the radio's tab at the memory where they should start.
+2. With the radio's tab selected, `File → Import` the CSV. Check that the import dialog puts each channel at the memory in its Location column.
+3. Or open the CSV with `File → Open` and copy rows across. Pasting fills consecutive memories, so paste each run of consecutive rows at its own starting memory.
 4. Fix anything the CSV can't carry: power, and scan lists for the profile files.
 5. Upload with `Radio → Upload To Radio`.
 
-Pasting replaces whatever is in those memories, so check the Memories column above for clashes with channels you want to keep.
+Importing or pasting replaces whatever is in those memories, so check the Memories column above for clashes with channels you want to keep.

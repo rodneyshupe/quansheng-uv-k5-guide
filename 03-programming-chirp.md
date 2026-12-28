@@ -77,23 +77,25 @@ CHIRP can import from:
 
 ### CSV templates
 
-Save as `.csv` and open in CHIRP (`File → Open`), then copy/paste the rows into your radio's tab.
+Save as `.csv`, then in CHIRP select your radio's tab and `File → Import` it, checking each channel goes to the memory in its Location column. (Or open it with `File → Open` and copy and paste the rows across.)
+
+The Location numbers follow the scheme the files in `chirp/` use, so a frequency has the same memory number everywhere: marine channels at their channel number (Ch 16 is memory 16), weather at 91–95, ham at 101–117, airband from 121, and FRS at 200 + channel. See [chirp/README.md](chirp/README.md).
 
 #### Airband example
 ```csv
 Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE
-1,GUARD,121.500000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,,0.5W,Emergency,,,,
-2,A2A,122.750000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,,0.5W,Air-to-air,,,,
+121,GUARD,121.500000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,,0.5W,Emergency,,,,
+122,A2A,122.750000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,,0.5W,Air-to-air,,,,
 ```
 
 #### Marine example
 ```csv
 Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE
-1,CH16,156.800000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Distress/calling,,,,
-2,CH09,156.450000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Calling,,,,
-3,CH13,156.650000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Bridge-to-bridge,,,,
-4,CH22A,157.100000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Coast Guard,,,,
-5,WX1,162.550000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Weather,,,,
+16,CH16,156.800000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Distress/calling,,,,
+9,CH09,156.450000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Calling,,,,
+13,CH13,156.650000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Bridge-to-bridge,,,,
+22,CH22A,157.100000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Coast Guard,,,,
+91,WX1,162.550000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Weather,,,,
 ```
 
 > **Receive-only channels:** these templates leave Duplex blank. Some CHIRP drivers accept `Duplex = off` to mark a channel receive-only, but the F4HWN UV-K5 driver doesn't, so a row with `off` may be rejected on import. Instead, after pasting, select every non-ham channel, open **Properties** and turn **TX Lock** on. Then check one channel on the radio before you rely on it.
@@ -101,8 +103,8 @@ Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPola
 #### Ham repeater example
 ```csv
 Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE
-1,CALL2M,146.520000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,2.0W,2m simplex call,,,,
-2,RPT1,146.940000,-,0.600000,Tone,100.0,100.0,023,NN,023,Tone->Tone,FM,5.00,,2.0W,Example repeater,,,,
+101,RPT1,146.940000,-,0.600000,Tone,100.0,100.0,023,NN,023,Tone->Tone,FM,5.00,,2.0W,Example repeater,,,,
+112,CALL2M,146.520000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,2.0W,2m simplex call,,,,
 ```
 
 For a full local list built this way, see the Vancouver channel file in [11 · Frequency Quick Reference](11-frequency-reference.md#chirp-channel-file).

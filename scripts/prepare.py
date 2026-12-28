@@ -3,7 +3,7 @@
 
 The chapters are written for GitHub: they link to each other as
 `04-custom-firmware.md#step-0-identify-your-hardware` and to repo files
-such as `chirp/vancouver-bc.csv`. Those links break once the chapters are
+such as `chirp/profiles/cfg-m-vancouver_bc_full.csv`. Those links break once the chapters are
 merged into one PDF or EPUB, so this script copies the sources into a
 build directory and rewrites them:
 

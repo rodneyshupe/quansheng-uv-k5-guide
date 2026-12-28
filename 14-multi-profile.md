@@ -61,7 +61,7 @@ The F4HWN CHIRP driver doesn't know about banks. It reads and writes **the bank 
 
 1. On the radio, switch to the bank you want to program (MENU → SetCfg).
 2. In CHIRP, load the F4HWN module (File → Load Module; needs Help → Developer Mode), then **Radio → Download from radio**. Choose **Quansheng** and **UV-K1 & UV-K5 V3 (F4HWN)**.
-3. **Save the download as its own file**, named after the bank, e.g. `cfg-1-harbour.img`. This is your backup of that bank.
+3. **Save the download as its own file**, named after the bank, e.g. `cfg-2-harbour.img`. This is your backup of that bank.
 4. Paste in the bank's channels (see [CSV templates](03-programming-chirp.md#csv-templates)), set scan lists and settings as described below, and **Radio → Upload to radio**.
 5. Repeat for the next bank.
 

@@ -149,11 +149,13 @@ This repo has a ready-made Vancouver set ([Vancouver Monitoring & Scanning](vanc
 
 | Profile | Contents | File | Scan lists |
 |---------|----------|------|------------|
-| **CFG M** | False Creek ferries and marinas | [cfg-m-false-creek.csv](chirp/profiles/cfg-m-false-creek.csv) | 1 `MAR`, 2 `FRS` |
-| **CFG 1** | Vancouver Harbour: floatplanes, heliport, SeaBus | [cfg-1-harbour.csv](chirp/profiles/cfg-1-harbour.csv) | 1 `AIR`, 2 `MAR`, 3 `FRS` |
-| **CFG 2** | BC Ferries | [cfg-2-bc-ferries.csv](chirp/profiles/cfg-2-bc-ferries.csv) | 1 `MAR`, 2 `BCF` |
-| **CFG 3** | YVR airport | [cfg-3-yvr.csv](chirp/profiles/cfg-3-yvr.csv) | 1 `TWR`, 2 `APP` |
-| **CFG 4** | Everything | [vancouver-bc.csv](chirp/vancouver-bc.csv) | 1 `MAR`, 2 `HAM`, 3 `AIR` |
+| **CFG M** | Everything: the full Vancouver list | [cfg-m-vancouver_bc_full.csv](chirp/profiles/cfg-m-vancouver_bc_full.csv) | 1 `MAR`, 2 `HAM`, 3 `AIR`, 4 `FRS` |
+| **CFG 1** | False Creek ferries and marinas | [cfg-1-false-creek.csv](chirp/profiles/cfg-1-false-creek.csv) | 1 `MAR`, 2 `FRS` |
+| **CFG 2** | Vancouver Harbour: floatplanes, heliport, SeaBus | [cfg-2-harbour.csv](chirp/profiles/cfg-2-harbour.csv) | 1 `AIR`, 2 `MAR`, 3 `FRS` |
+| **CFG 3** | BC Ferries | [cfg-3-bc-ferries.csv](chirp/profiles/cfg-3-bc-ferries.csv) | 1 `MAR`, 2 `BCF` |
+| **CFG 4** | Airports: YVR, Boundary Bay, Pitt Meadows, Langley, Abbotsford, Harbour | [cfg-4-airports.csv](chirp/profiles/cfg-4-airports.csv) | 1 `TWR`, 2 `APP`, 3 `ZBB`, 4 `YPK`, 5 `YNJ`, 6 `YXX`, 7 `YHC` |
+
+CFG M holds the full list because it's the profile the radio starts in after a firmware update.
 
 Not in Vancouver? Start with [frs.csv](chirp/frs.csv), the templates in [03](03-programming-chirp.md#csv-templates), and RepeaterBook for local repeaters.
 
@@ -168,9 +170,9 @@ Repeat this step for each profile, starting with **CFG M**.
 **In CHIRP:**
 
 2. **Radio → Download From Radio**. Choose **Quansheng**, **UV-K1 & UV-K5 V3 (F4HWN)**, and your port.
-3. **File → Save As…** right away, named after the profile, e.g. `cfg-m-false-creek.img`. This is that profile's backup.
-4. **File → Open** the profile's CSV. It opens in its own tab.
-5. Copy the channel rows from the CSV tab and paste them into the radio tab. CHIRP fills consecutive memories from the row you select, so if the file skips numbers (CFG M jumps from 13 to 31), select the first row of each block and paste each block at its own starting memory, matching the **Location** column.
+3. **File → Save As…** right away, named after the profile, e.g. `cfg-m-vancouver_bc_full.img`. This is that profile's backup.
+4. **File → Import** the profile's CSV, with the radio tab selected. The import dialog lists each channel and the memory it will go to. Check those match the file's **Location** column, then import.
+5. If you copy and paste between tabs instead, note that CHIRP fills consecutive memories from the row you select. These files have gaps (marine channels sit at their channel number, so Ch 16 is memory 16), so paste each run of consecutive rows at its own starting memory.
 6. **View → Show Extra Fields** to show the **Scanlists** column. Set each channel's list from the tag at the end of its comment: `[L1 MAR]` → list 1, `[L2 FRS]` → list 2. Set channels tagged `[skip]` (ATIS, weather broadcasts) to **OFF**. CSV files can't carry scan lists, so this step is always manual.
 7. Select every channel you won't transmit on, open **Properties** and turn on **TX Lock**.
 8. Open **Settings** and set:
@@ -252,7 +254,7 @@ Each app's keys and screens are explained in [15 · F4HWN Fusion Apps](15-apps.m
 
 ### Listen to specific services
 
-- **Airband:** AM, the CFG 1 or CFG 3 profile. Tips in [06](06-airband.md).
+- **Airband:** AM, the CFG 2 (Harbour) or CFG 4 (Airports) profile. Tips in [06](06-airband.md).
 - **Marine:** FM, Ch 16 and Ch 12 first. Weather on the WX channels. See [07](07-marine-vhf.md).
 - **FRS walkie-talkies:** listen with [frs.csv](chirp/frs.csv). Read [the caveats](11-frequency-reference.md#licence-free-frs-462467-mhz) before transmitting.
 - **Ham radio:** once licensed, set F Lock to **CA HAM** and see [09](09-ham-radio.md) for repeaters and your first contact.
