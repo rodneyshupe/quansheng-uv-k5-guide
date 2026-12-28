@@ -81,28 +81,28 @@ Save as `.csv` and open in CHIRP (`File → Open`), then copy/paste the rows int
 
 #### Airband example
 ```csv
-Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,Mode,TStep,Skip,Comment
-1,GUARD,121.500000,,0.000000,,88.5,88.5,023,NN,AM,25.00,,Emergency
-2,A2A,122.750000,,0.000000,,88.5,88.5,023,NN,AM,25.00,,Air-to-air
+Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE
+1,GUARD,121.500000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,,0.5W,Emergency,,,,
+2,A2A,122.750000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,25.00,,0.5W,Air-to-air,,,,
 ```
 
 #### Marine example
 ```csv
-Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,Mode,TStep,Skip,Comment
-1,CH16,156.800000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Distress/calling
-2,CH09,156.450000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Calling
-3,CH13,156.650000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Bridge-to-bridge
-4,CH22A,157.100000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Coast Guard
-5,WX1,162.550000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Weather
+Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE
+1,CH16,156.800000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Distress/calling,,,,
+2,CH09,156.450000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Calling,,,,
+3,CH13,156.650000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Bridge-to-bridge,,,,
+4,CH22A,157.100000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Coast Guard,,,,
+5,WX1,162.550000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,25.00,,0.5W,Weather,,,,
 ```
 
 > **Receive-only channels:** these templates leave Duplex blank. Some CHIRP drivers accept `Duplex = off` to mark a channel receive-only, but the F4HWN UV-K5 driver doesn't, so a row with `off` may be rejected on import. Instead, after pasting, select every non-ham channel, open **Properties** and turn **TX Lock** on. Then check one channel on the radio before you rely on it.
 
 #### Ham repeater example
 ```csv
-Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,Mode,TStep,Skip,Comment
-1,CALL2M,146.520000,,0.000000,,88.5,88.5,023,NN,FM,5.00,,2m simplex call
-2,RPT1,146.940000,-,0.600000,Tone,100.0,100.0,023,NN,FM,5.00,,Example repeater
+Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE
+1,CALL2M,146.520000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,2.0W,2m simplex call,,,,
+2,RPT1,146.940000,-,0.600000,Tone,100.0,100.0,023,NN,023,Tone->Tone,FM,5.00,,2.0W,Example repeater,,,,
 ```
 
 For a full local list built this way, see the Vancouver channel file in [11 · Frequency Quick Reference](11-frequency-reference.md#chirp-channel-file).

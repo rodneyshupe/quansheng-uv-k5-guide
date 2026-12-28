@@ -37,7 +37,7 @@ FRS (Family Radio Service) needs no licence in Canada or the US, but **only on r
 
 The legal way to use this radio for two-way talk is an amateur licence ([09](09-ham-radio.md#step-1-get-licensed)); in Canada the Basic Qualification exam is free. Everyone you talk to needs one too.
 
-CHIRP file: [chirp/frs.csv](chirp/frs.csv). It doesn't set power, so pick a low setting after you paste the rows in.
+CHIRP file: [chirp/frs.csv](chirp/frs.csv). It sets every channel to 0.5 W.
 
 | Ch | Frequency (MHz) | Mode | Notes |
 |----|-----------------|------|-------|

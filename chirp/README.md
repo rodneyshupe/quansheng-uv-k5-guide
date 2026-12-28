@@ -20,13 +20,13 @@ The two `.img` files in this folder are CHIRP images of a complete radio, settin
 
 ### default-channels.csv
 
-Use it to put the factory channels back after you've overwritten them. All 17 are FM (wide), simplex, no tones, 25 kHz step. The names are blank; each comment gives the factory channel number (M001–M017) and where it sits in the band plan. All of them are in amateur bands, so you need a licence to transmit on them.
+Use it to put the factory channels back after you've overwritten them. The settings come from a CHIRP download of a factory-fresh radio: names `CH001`–`CH017`, FM (wide), simplex, 6.25 kHz step, and tone squelch (TSQL) with a different CTCSS tone on each channel. Each comment says where the channel sits in the band plan. Power is the factory 5 W. All of them are in amateur bands, so you need a licence to transmit on them.
 
 ### frs.csv
 
 All 22 FRS channels, named `FRS 1` to `FRS 22`, in channel order: memory number = FRS channel number. They're NFM (12.5 kHz), simplex, no tones, 12.5 kHz step. The comments on channels 8–14 note their 0.5 W limit.
 
-The UV-K5 isn't certified for FRS, so transmitting on these channels with it isn't strictly legal; read the caveats in [chapter 11](../11-frequency-reference.md#licence-free-frs-462467-mhz) first. The file doesn't set power, so pick a low setting after you paste the rows in. To talk to an FRS radio that uses a "privacy code", set the matching CTCSS or DCS tone.
+The UV-K5 isn't certified for FRS, so transmitting on these channels with it isn't strictly legal; read the caveats in [chapter 11](../11-frequency-reference.md#licence-free-frs-462467-mhz) first. The file sets 0.5 W. To talk to an FRS radio that uses a "privacy code", set the matching CTCSS or DCS tone.
 
 ### vancouver-bc.csv
 
@@ -47,7 +47,7 @@ Each comment ends in a tag that says which scan list the channel belongs in, for
 
 ## Columns
 
-Every file has the same 14 columns, a subset of CHIRP's generic CSV format:
+Every file uses CHIRP's full generic CSV format: the same 21 columns CHIRP writes when you export a radio to CSV.
 
 | Column | What it holds |
 |--------|---------------|
@@ -55,15 +55,27 @@ Every file has the same 14 columns, a subset of CHIRP's generic CSV format:
 | Name | Channel name, up to 10 characters on F4HWN |
 | Frequency | Receive frequency in MHz |
 | Duplex / Offset | Repeater shift (`+`, `-` or blank for simplex) and its size in MHz |
-| Tone | Tone mode: blank (none), `Tone`, `TSQL` or `DTCS` |
-| rToneFreq / cToneFreq | CTCSS tone in Hz for transmit and for squelch. `88.5` is CHIRP's placeholder when Tone is blank |
-| DtcsCode / DtcsPolarity | DCS code and polarity. `023` / `NN` are placeholders when Tone is blank |
+| Tone | Tone mode: blank (none), `Tone` (transmit tone only), `TSQL` (tone squelch, using cToneFreq both ways) or `DTCS` |
+| rToneFreq / cToneFreq | CTCSS tone in Hz: rToneFreq for `Tone` mode, cToneFreq for `TSQL`. `88.5` is CHIRP's placeholder when the tone isn't used |
+| DtcsCode / DtcsPolarity / RxDtcsCode | DCS transmit code, polarity and receive code. `023` / `NN` / `023` are placeholders when DCS isn't used |
+| CrossMode | Tone combination for `Cross` tone mode. `Tone->Tone` is the placeholder |
 | Mode | `FM` (wide, 25 kHz), `NFM` (narrow, 12.5 kHz) or `AM` |
 | TStep | Tuning step in kHz |
 | Skip | `S` marks a channel to skip when scanning (the `[skip]` broadcasts); otherwise blank. Not every driver uses it, so still set those channels' scan list to OFF |
+| Power | Transmit power, e.g. `0.5W`. CHIRP should match it to the nearest level the radio has (see below) |
 | Comment | Notes; shown only in CHIRP, not on the radio |
+| URCALL / RPT1CALL / RPT2CALL / DVCODE | D-STAR digital voice fields. Always blank: the UV-K5 has no D-STAR |
 
-None of the files set transmit power. Choose it in CHIRP after you paste the rows in.
+Power is set like this:
+
+| Channels | Power | Why |
+|----------|-------|-----|
+| Factory channels | 5.0 W | What the radio ships with |
+| Ham repeaters and simplex (vancouver-bc.csv 101–113) | 2.0 W | Enough for the local repeaters; raise it if you can't get in |
+| FRS | 0.5 W | The lowest FRS limit |
+| Everything else (receive only) | 0.5 W | Keeps power low if you transmit by mistake |
+
+On F4HWN, 0.5 W is **LOW 4** and 2.0 W is **MID**. Check one channel's Power column after pasting, especially with another driver.
 
 ## Loading a file
 
