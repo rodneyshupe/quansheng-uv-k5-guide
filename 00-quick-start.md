@@ -181,6 +181,15 @@ Repeat this step for each profile, starting with **CFG M**.
 9. In **Settings → Basic Settings**, set:
    - **Channel Display Mode (ChDisp)** → **NAME + FREQ**;
    - **Scan Resume Mode (ScnRev)** → **CARRIER**, 2–3 seconds (for example `CARRIER 02s:000ms`).
+   - *Optional:* label the bank. The radio has no bank names, only **CM** or **C1**–**C4** in the status bar, but each bank keeps its own power-on message. Set **Message Line 1** and **Message Line 2** (12 characters each) and **Power On Display Message (POnMsg)** → **MESSAGE**. The message shows when the radio is switched on. Suggested lines:
+
+     | Bank | Line 1 | Line 2 |
+     |---|---|---|
+     | CFG M | `CFG M` | `VANCOUVER` |
+     | CFG 1 | `CFG 1` | `FALSE CREEK` |
+     | CFG 2 | `CFG 2` | `HARBOUR` |
+     | CFG 3 | `CFG 3` | `BC FERRIES` |
+     | CFG 4 | `CFG 4` | `AIRPORTS` |
 10. **Radio → Upload To Radio**. The radio restarts when it's done.
 11. Check a few channels on the radio: names show, and the mode (AM for airband, FM for marine) is right.
 
