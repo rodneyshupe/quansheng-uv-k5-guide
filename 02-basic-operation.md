@@ -75,6 +75,32 @@ Settings you'll use first:
 
 > Typing channels in by hand is slow. Use CHIRP for anything more than a few ([03](03-programming-chirp.md)).
 
+## Factory channels
+
+The radio ships with 17 memories filled in. They are filler channels, not a useful channel plan: they climb in 1 MHz steps across 70 cm (M001–M011) and in 500 kHz steps across 2 m (M012–M017). Every one of them falls inside an amateur band, so you need an amateur licence to transmit on any of them. Several also land in segments where simplex FM doesn't belong.
+
+| Ch   | Frequency (MHz) | Band  | Where it sits in the band plan | Notes |
+|------|-----------------|-------|--------------------------------|-------|
+| M001 | 430.025 | 70 cm | Bottom of the Canadian 70 cm band (430–450 MHz) | Below 430 MHz isn't amateur in Canada (the US band starts at 420) |
+| M002 | 431.025 | 70 cm | Lower 70 cm | Use varies by regional band plan |
+| M003 | 432.025 | 70 cm | Weak-signal segment (432.000–432.100 MHz, CW/EME) | Not an FM channel; leave it for CW and SSB operators |
+| M004 | 433.025 | 70 cm | Mid 70 cm | Use varies by regional band plan |
+| M005 | 434.025 | 70 cm | Mid 70 cm, just below the satellite sub-band | Use varies by regional band plan |
+| M006 | 435.025 | 70 cm | Amateur-satellite sub-band (435–438 MHz) | Receive only; satellite downlinks need Doppler tuning |
+| M007 | 436.025 | 70 cm | Amateur-satellite sub-band (435–438 MHz) | Receive only; satellite downlinks need Doppler tuning |
+| M008 | 437.025 | 70 cm | Amateur-satellite sub-band (435–438 MHz) | Receive only; satellite downlinks need Doppler tuning |
+| M009 | 438.025 | 70 cm | Upper 70 cm | ATV, links or repeaters, depending on the region |
+| M010 | 439.025 | 70 cm | Upper 70 cm | ATV, links or repeaters, depending on the region |
+| M011 | 440.025 | 70 cm | Repeater segment (440–450 MHz) | Probably a repeater input or output; don't transmit on it simplex |
+| M012 | 144.025 | 2 m   | CW / EME weak-signal segment (144.000–144.100 MHz) | Not an FM channel |
+| M013 | 144.525 | 2 m   | Repeater-input and linear-translator area in North American plans | Probably a repeater input |
+| M014 | 145.025 | 2 m   | Simplex and packet area (about 145.0–145.1 MHz) | You may hear digital (packet) bursts |
+| M015 | 145.525 | 2 m   | Upper 145 MHz | Simplex in many regional plans |
+| M016 | 146.025 | 2 m   | Repeater-input segment (146.01–146.37 MHz in North America) | Probably a repeater input |
+| M017 | 146.525 | 2 m   | 5 kHz above 146.520 MHz, the national FM simplex calling frequency | Off-channel; use 146.520 MHz instead ([11](11-frequency-reference.md#quick-table)) |
+
+Segment boundaries differ between band plans. Check the [Radio Amateurs of Canada band plans](https://www.rac.ca/) (or your national society's) before you put any of these channels to use. Most people overwrite all 17 memories when they first program the radio. To put them back with CHIRP, use [chirp/default-channels.csv](chirp/default-channels.csv).
+
 ## Scanning
 
 - **VFO scan:** in VFO mode press **\*** to scan up from the current frequency by the step size.

@@ -1,0 +1,18 @@
+Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,Mode,TStep,Skip,Comment
+1,,430.025000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M001: bottom of Canadian 70 cm band
+2,,431.025000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M002: lower 70 cm
+3,,432.025000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M003: weak-signal CW/EME segment
+4,,433.025000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M004: mid 70 cm
+5,,434.025000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M005: mid 70 cm
+6,,435.025000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M006: satellite sub-band (RX only)
+7,,436.025000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M007: satellite sub-band (RX only)
+8,,437.025000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M008: satellite sub-band (RX only)
+9,,438.025000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M009: upper 70 cm
+10,,439.025000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M010: upper 70 cm
+11,,440.025000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M011: repeater segment
+12,,144.025000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M012: CW/EME weak-signal segment
+13,,144.525000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M013: repeater input area
+14,,145.025000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M014: simplex/packet area
+15,,145.525000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M015: upper 145 MHz
+16,,146.025000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M016: repeater input segment
+17,,146.525000,,0.000000,,88.5,88.5,023,NN,FM,25.00,,Factory M017: 5 kHz above 146.520 calling

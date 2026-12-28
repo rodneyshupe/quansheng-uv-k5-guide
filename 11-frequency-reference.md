@@ -26,6 +26,44 @@
 | — | WWV / WWVH | 5.000 / 10.000 / 15.000 | AM | HF: weak on UV-K5 |
 | — | CHU (Canada) | 3.330 / 7.850 / 14.670 | AM/USB | HF: weak on UV-K5 |
 
+## Licence-free: FRS (462–467 MHz)
+
+FRS (Family Radio Service) needs no licence in Canada or the US, but **only on radios certified for it** (in the US, Part 95B, with a fixed antenna). The UV-K5 isn't certified, so transmitting on these channels with it isn't strictly legal. Listening is fine, and the UV-K5 can talk to ordinary FRS walkie-talkies. If you do transmit, keep it as clean as you can:
+
+- Use **low power** and **narrow bandwidth (12.5 kHz)**, with no repeater offset (simplex).
+- Keep transmissions short.
+- Avoid channels 8–14, which are limited to 0.5 W.
+- For an FRS radio's "privacy code", set the matching CTCSS or DCS tone.
+
+The legal way to use this radio for two-way talk is an amateur licence ([09](09-ham-radio.md#step-1-get-licensed)); in Canada the Basic Qualification exam is free. Everyone you talk to needs one too.
+
+CHIRP file: [chirp/frs.csv](chirp/frs.csv). It doesn't set power, so pick a low setting after you paste the rows in.
+
+| Ch | Frequency (MHz) | Mode | Notes |
+|----|-----------------|------|-------|
+| 1  | 462.5625 | NFM | Shared with GMRS |
+| 2  | 462.5875 | NFM | Shared with GMRS |
+| 3  | 462.6125 | NFM | Shared with GMRS |
+| 4  | 462.6375 | NFM | Shared with GMRS |
+| 5  | 462.6625 | NFM | Shared with GMRS |
+| 6  | 462.6875 | NFM | Shared with GMRS |
+| 7  | 462.7125 | NFM | Shared with GMRS |
+| 8  | 467.5625 | NFM | 0.5 W limit; avoid |
+| 9  | 467.5875 | NFM | 0.5 W limit; avoid |
+| 10 | 467.6125 | NFM | 0.5 W limit; avoid |
+| 11 | 467.6375 | NFM | 0.5 W limit; avoid |
+| 12 | 467.6625 | NFM | 0.5 W limit; avoid |
+| 13 | 467.6875 | NFM | 0.5 W limit; avoid |
+| 14 | 467.7125 | NFM | 0.5 W limit; avoid |
+| 15 | 462.5500 | NFM | Shared with GMRS |
+| 16 | 462.5750 | NFM | Shared with GMRS |
+| 17 | 462.6000 | NFM | Shared with GMRS |
+| 18 | 462.6250 | NFM | Shared with GMRS |
+| 19 | 462.6500 | NFM | Shared with GMRS |
+| 20 | 462.6750 | NFM | Shared with GMRS |
+| 21 | 462.7000 | NFM | Shared with GMRS |
+| 22 | 462.7250 | NFM | Shared with GMRS |
+
 ## Local: Vancouver, BC (downtown)
 
 > Gathered Dec 2026 from SkyVector, canairradio.ca, RepeaterBook, the Canadian Power & Sail Squadrons' West Coast VHF list and the Canadian Coast Guard's *Radio Aids to Marine Navigation 2026* (links under [Sources](#sources)). Third-party listings go out of date. **Check them against the current Canada Flight Supplement, RepeaterBook and RAMN before you rely on them.** Everything here except the ham repeaters is **receive only**.

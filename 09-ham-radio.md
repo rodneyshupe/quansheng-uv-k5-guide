@@ -93,7 +93,7 @@ On simplex (no repeater):
 | Service | Why not |
 |---------|---------|
 | **GMRS** (US) | Needs a Part 95E-certified radio. The UV-K5 isn't. |
-| **FRS** | Needs a Part 95B-certified radio with a fixed antenna |
+| **FRS** | Needs a Part 95B-certified radio with a fixed antenna. Channel list and caveats: [11](11-frequency-reference.md#licence-free-frs-462467-mhz) |
 | **Marine / Aviation** | Needs type-approved equipment (+ operator licence) |
 | **Business / public safety** | Needs certified equipment and a licence for that frequency |
 
