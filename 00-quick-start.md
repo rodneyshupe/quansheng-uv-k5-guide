@@ -196,6 +196,8 @@ Then repeat Step 12 for CFG 1 to CFG 4.
 
 In UV Studio: **External Flash → Read external flash → Download external-flash.bin**. Name it with the date. If anything goes wrong later, this puts every profile, app and setting back in one go.
 
+**Setting up a second radio?** Flash it and install its apps (Parts 1 and 2), then for each profile, switch it to the same bank and upload the first radio's saved `.img` instead of repeating Step 12. Leave **Upload Calibration** unticked. Details in [14 · Copy a bank to a second radio](14-multi-profile.md#copy-a-bank-to-a-second-radio).
+
 ---
 
 ## Part 4: Using the radio

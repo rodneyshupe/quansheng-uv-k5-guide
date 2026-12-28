@@ -20,7 +20,7 @@ Every file uses the same memory numbers: a frequency has one number wherever it 
 
 The two `f4hwn.chirp.k1-k5v3.*.py` files are the F4HWN CHIRP drivers for V3 / UV-K1 radios, v7.0.0 and v8.0.0 (load one with `File → Load Module`). Use the one that matches the firmware on your radio. They keep their own GPL licence.
 
-The two `.img` files in this folder are CHIRP images of a complete radio, settings included, not channel lists. Only upload an image to the radio it came from, or you'll overwrite that radio's settings.
+The two `.img` files in this folder are CHIRP images of a complete radio, settings included, not channel lists. You can upload an image to another radio, as long as it runs the same firmware version and has the same bank active: see [14 · Copy a bank to a second radio](../14-multi-profile.md#copy-a-bank-to-a-second-radio). Leave **Settings → Calibration → Upload Calibration** unticked, so the other radio keeps its own calibration. Uploading replaces all that bank's channels and settings.
 
 ### default-channels.csv
 

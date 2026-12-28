@@ -69,6 +69,19 @@ The F4HWN CHIRP driver doesn't know about banks. It reads and writes **the bank 
 
 Don't upload one bank's `.img` while a different bank is active, or you'll overwrite it.
 
+## Copy a bank to a second radio
+
+A bank's `.img` can go to another radio, if both run the **same firmware version** and you use the same driver. The driver writes the channels and settings (memory 0x0000–0xA1A0) but not the calibration (from 0xB000), unless you tick **Upload Calibration**.
+
+1. On the second radio, switch to the same bank (**MENU → SetCfg**).
+2. In CHIRP, download from the second radio and save it, as a backup.
+3. **File → Open** the first radio's image for that bank, e.g. `cfg-2-harbour.img`.
+4. Check **Settings → Calibration → Upload Calibration** is **unticked**. Each radio's calibration is unique, and uploading another radio's would spoil its power and receive readings.
+5. **Radio → Upload To Radio**, choosing the second radio's port.
+6. Fix anything that should differ between the radios. The image carries every setting, including **F Lock** and **MyCall**: set those to suit whoever uses the second radio.
+
+Repeat for each bank. Without a computer, the **AirCopy** app does the same job between two radios and keeps each one's calibration ([15 · AirCopy](15-apps.md#aircopy)); over the air it transmits on 434.5 MHz, so it needs a ham licence.
+
 ## Scan lists inside a bank
 
 Each bank has its own **24 scan lists**. Scan lists matter more here than on stock firmware, because they let one bank cover several groups of channels without scanning all of them at once.
