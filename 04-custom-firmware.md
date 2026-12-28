@@ -121,10 +121,38 @@ Save the backup in **this repo** (e.g. `backups/calibration-YYYYMMDD.bin`) **and
 
 ## Using the spectrum analyzer (most custom firmwares)
 
-- Usually **F + 5** from VFO mode.
-- **▲/▼** move the centre frequency. Number keys change **span**, **step** and **trigger level** (the exact keys depend on the firmware; check its README).
-- **PTT** (or a selected key) jumps to the peak signal so you can listen.
-- Great for finding active airband or marine frequencies fast.
+- Usually **F + 5**. The frequency you're on becomes the centre of the sweep.
+- Active frequencies show up as spikes. It's great for finding busy airband or marine frequencies fast.
+- Key layouts differ between firmwares. The keys below are for F4HWN; for others, check the firmware's README.
+
+### F4HWN spectrum keys
+
+On **V3 / UV-K1 (F4HWN Fusion)** the spectrum is an add-on app named **Spectrum**. Install it from UV Studio first ([Add-on apps](#add-on-apps-v3--uv-k1-f4hwn-fusion)); then **F + 5** opens it, as does the app launcher (**F + 7**). On the original UV-K5 it's built in.
+
+**Sweep screen:**
+
+| Key | Does |
+|-----|------|
+| **1** / **7** | Wider / narrower step between bars (how much of the band the graph covers) |
+| **2** / **8** | Bigger / smaller step for **▲ / ▼** |
+| **▲ / ▼** | Move the sweep up / down the band. On Fusion, during a received signal this stops listening and resumes sweeping that way |
+| **3** / **9** | Raise / lower the top of the graph (max dB). On Fusion in AUTO mode, cycles the sensitivity WEAK / NORM / STRG instead |
+| **4** | Change the number of bars |
+| **5** | Type the bottom frequency of the sweep, in MHz (**\*** is the decimal point) |
+| **6** | Change receive bandwidth |
+| **0** | Change modulation: FM / AM / USB |
+| **\*** / **F** | Raise / lower the squelch trigger level (on Fusion, 1 dB steps, MANUAL mode only) |
+| **MENU** (Fusion only) | Short press: switch AUTO / MANUAL trigger. Long press: reset the spectrum to defaults |
+| Side key 1 | Leave the current frequency out of the sweep (blacklist) |
+| Side key 2 | Backlight on/off |
+| **PTT** | Open the detail monitor for the signal you've just heard. It **doesn't transmit** |
+| **EXIT** | Leave the spectrum. Fusion saves your spectrum settings when you exit |
+
+On a UV-K1, **◀ / ▶** take the place of **▲ / ▼** (the **SetNav** setting).
+
+**Detail monitor** (after **PTT**): **MENU** steps through the receiver gain settings and **▲ / ▼** adjust them; on Fusion, side key 1 holds the squelch open. **EXIT** goes back to the sweep.
+
+Source: the F4HWN wiki's spectrum pages for the [UV-K5](https://github.com/armel/uv-k5-firmware-custom/wiki/Spectrum-analyzer) and [V3 / UV-K1](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Spectrum-analyzer).
 
 ---
 
